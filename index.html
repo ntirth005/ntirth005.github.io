@@ -21,24 +21,7 @@
     <!-- Three.js Background Canvas -->
     <canvas id="three-canvas"></canvas>
 
-    <!-- Worm Animation SVG -->
-    <svg id="worm-container" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-            <linearGradient id="worm-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#3b82f6" />
-                <stop offset="100%" stop-color="#06b6d4" />
-            </linearGradient>
-            <filter id="worm-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-            </filter>
-        </defs>
-        <!-- Path for the worm body -->
-        <path id="worm-path" stroke="url(#worm-gradient)" stroke-width="8" fill="none" stroke-linecap="round"
-            filter="url(#worm-glow)" />
-        <!-- Head of the worm -->
-        <circle id="worm-head" r="12" fill="#fff" filter="url(#worm-glow)" />
-    </svg>
+
 
     <!-- Loader -->
     <div class="loader" id="loader">
@@ -49,6 +32,7 @@
     <nav>
         <div class="logo">NT</div>
         <div class="nav-right">
+            <a href="leetcode/index.html" class="nav-btn" style="text-decoration: none;">LeetCode</a>
             <button class="nav-btn"
                 onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Let's Talk</button>
             <button class="nav-btn">Menu</button>
@@ -258,7 +242,7 @@
 
     <!-- JavaScript -->
     <script src="js/three-setup.js"></script>
-    <script src="js/thread-system.js"></script>
+
     <script src="js/drag-grid.js"></script>
     <script src="js/main.js"></script>
 </body>

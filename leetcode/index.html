@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeetCode Journey | Naumisharanya Tirth</title>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .leet-section {
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .leet-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards 0.2s;
+            max-height: 85vh;
+            /* Prevent card from overflowing */
+        }
+
+        .leet-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            /* Slightly smaller */
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .leet-subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            /* Smaller subtitle */
+            text-align: center;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards 0.1s;
+        }
+
+        .stats-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            transition: transform 0.3s ease;
+            max-height: 50vh;
+            /* Limit image container height */
+            overflow: hidden;
+            /* Ensure image fits */
+            align-items: center;
+        }
+
+        .stats-container:hover {
+            transform: scale(1.02);
+        }
+
+        .stats-img {
+            max-width: 100%;
+            max-height: 100%;
+            /* Ensure image fits in container */
+            height: auto;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Three.js Background Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">NT</div>
+        <div class="nav-right">
+            <a href="../index.html" class="nav-btn" style="text-decoration: none;">Back to Portfolio</a>
+        </div>
+    </nav>
+
+    <section class="leet-section">
+        <!-- Floating shapes background effect -->
+        <div class="flow-line flow-line-1" style="top: 10%; right: -20%; transform: rotate(45deg);">
+            <svg viewBox="0 0 800 400" preserveAspectRatio="none">
+                <path d="M 0 200 Q 200 100 400 200 T 800 200" style="stroke: var(--accent-cyan); opacity: 0.3;" />
+            </svg>
+        </div>
+
+        <h1 class="leet-title">LeetCode Progress</h1>
+        <p class="leet-subtitle">Consistent practice and problem-solving. Visualizing my journey through algorithms and
+            data structures.</p>
+
+        <div class="leet-card">
+            <div class="stats-container">
+                <img class="stats-img"
+                    src="https://leetcard.jacoblin.cool/ntirth005?theme=dark&ext=heatmap&animation=true"
+                    alt="LeetCode Stats">
+            </div>
+
+            <div class="action-buttons">
+                <a href="https://leetcode.com/ntirth005/" target="_blank" class="cta-primary">View LeetCode Profile</a>
+                <a href="../index.html#contact" class="cta-secondary">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reusing the main site's scripts for background and interactions -->
+    <script src="../js/three-setup.js"></script>
+    <script>
+        // Simple script to handle specialized animations if needed
+        document.addEventListener('DOMContentLoaded', () => {
+            // Ensure the canvas is behind
+            const canvas = document.getElementById('three-canvas');
+            if (canvas) {
+                canvas.style.zIndex = '-1';
+            }
+        });
+    </script>
+</body>
+
+</html>
