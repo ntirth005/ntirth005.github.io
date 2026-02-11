@@ -3,10 +3,16 @@
    Animated particle field with mouse interaction
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export class ThreeBackground {
+class ThreeBackground {
     constructor(canvasId) {
         this.canvas = document.getElementById(canvasId);
         if (!this.canvas) return;
+
+        // Skip if user prefers reduced motion
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            this.canvas.style.display = 'none';
+            return;
+        }
 
         this.scene = null;
         this.camera = null;
@@ -21,10 +27,8 @@ export class ThreeBackground {
     }
 
     init() {
-        // Scene
         this.scene = new THREE.Scene();
 
-        // Camera
         this.camera = new THREE.PerspectiveCamera(
             75,
             window.innerWidth / window.innerHeight,
@@ -33,7 +37,6 @@ export class ThreeBackground {
         );
         this.camera.position.z = 50;
 
-        // Renderer
         this.renderer = new THREE.WebGLRenderer({
             canvas: this.canvas,
             antialias: true,
@@ -43,14 +46,9 @@ export class ThreeBackground {
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.setClearColor(0x000000, 0);
 
-        // Create elements
         this.createParticles();
         this.createGeometricShapes();
-
-        // Event listeners
         this.bindEvents();
-
-        // Start animation loop
         this.animate();
     }
 
@@ -68,18 +66,15 @@ export class ThreeBackground {
         ];
 
         for (let i = 0; i < particleCount; i++) {
-            // Random position in 3D space
             positions[i * 3] = (Math.random() - 0.5) * 100;
             positions[i * 3 + 1] = (Math.random() - 0.5) * 100;
             positions[i * 3 + 2] = (Math.random() - 0.5) * 50;
 
-            // Random color from palette
             const color = colorPalette[Math.floor(Math.random() * colorPalette.length)];
             colors[i * 3] = color.r;
             colors[i * 3 + 1] = color.g;
             colors[i * 3 + 2] = color.b;
 
-            // Random size
             sizes[i] = Math.random() * 2 + 0.5;
         }
 
@@ -87,7 +82,6 @@ export class ThreeBackground {
         geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
         geometry.setAttribute('size', new THREE.BufferAttribute(sizes, 1));
 
-        // Custom shader material for particles
         const material = new THREE.PointsMaterial({
             size: 1.5,
             vertexColors: true,
@@ -100,7 +94,6 @@ export class ThreeBackground {
         this.particles = new THREE.Points(geometry, material);
         this.scene.add(this.particles);
 
-        // Store initial positions for animation
         this.particlePositions = positions.slice();
     }
 
@@ -129,7 +122,6 @@ export class ThreeBackground {
                 shapeData.position.z
             );
 
-            // Store rotation speeds
             mesh.userData.rotationSpeed = {
                 x: (Math.random() - 0.5) * 0.01,
                 y: (Math.random() - 0.5) * 0.01,
@@ -142,13 +134,11 @@ export class ThreeBackground {
     }
 
     bindEvents() {
-        // Mouse move
         window.addEventListener('mousemove', (e) => {
             this.targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
             this.targetMouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
         });
 
-        // Resize
         window.addEventListener('resize', () => this.onResize());
     }
 
@@ -172,11 +162,9 @@ export class ThreeBackground {
             const positions = this.particles.geometry.attributes.position.array;
 
             for (let i = 0; i < positions.length; i += 3) {
-                // Subtle floating motion
                 positions[i + 1] = this.particlePositions[i + 1] +
                     Math.sin(time * 0.5 + i * 0.01) * 2;
 
-                // Mouse influence
                 const dx = this.mouse.x * 5;
                 const dy = this.mouse.y * 5;
                 positions[i] = this.particlePositions[i] + dx * 0.5;
@@ -193,10 +181,7 @@ export class ThreeBackground {
             shape.rotation.y += shape.userData.rotationSpeed.y;
             shape.rotation.z += shape.userData.rotationSpeed.z;
 
-            // Floating motion
             shape.position.y += Math.sin(time + index) * 0.02;
-
-            // Mouse influence
             shape.position.x += (this.mouse.x - shape.position.x * 0.01) * 0.1;
         });
 
@@ -208,10 +193,14 @@ export class ThreeBackground {
         this.renderer.render(this.scene, this.camera);
     }
 
-    // Method to update intensity based on scroll position
     setIntensity(value) {
         if (this.particles) {
             this.particles.material.opacity = 0.3 + value * 0.3;
         }
     }
 }
+
+// Auto-initialize
+document.addEventListener('DOMContentLoaded', () => {
+    new ThreeBackground('three-canvas');
+});

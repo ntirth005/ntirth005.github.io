@@ -605,3 +605,40 @@ html {
     opacity: 0;
     transition: opacity 0.3s ease;
 }
+
+/* ========== Three.js Background ========== */
+
+#three-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ========== Worm Animation ========== */
+
+#worm-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* Behind content */
+    pointer-events: none;
+    overflow: visible;
+}
+
+#worm-path {
+    transition: stroke-dashoffset 0.1s linear;
+    /* Glow handled by SVG filter */
+}
+
+#worm-head {
+    transition: opacity 0.2s ease;
+    /* Glow handled by SVG filter */
+}

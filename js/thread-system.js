@@ -1,230 +1,134 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   ANIMATED THREAD SYSTEM
-   SVG path that draws progressively on scroll
+   WORM ANIMATION SYSTEM
+   A glowing spline that weaves randomly through content
    ═══════════════════════════════════════════════════════════════════════════ */
 
-export class ThreadSystem {
-    constructor(containerId = 'thread-container') {
-        this.container = document.getElementById(containerId);
-        this.path = document.getElementById('thread-path');
-        this.dot = document.getElementById('thread-dot');
+class WormSystem {
+    constructor() {
+        this.container = document.getElementById('worm-container');
+        this.path = document.getElementById('worm-path');
+        this.head = document.getElementById('worm-head');
 
-        if (!this.container || !this.path) {
-            console.warn('Thread container or path not found');
-            return;
-        }
+        if (!this.container || !this.path) return;
 
-        this.sections = [];
-        this.pathData = '';
+        this.points = [];
         this.pathLength = 0;
-        this.currentProgress = 0;
 
         this.init();
     }
 
     init() {
-        this.collectSections();
-        this.generatePath();
-        this.setupScrollAnimation();
-        this.setupDotAnimation();
+        // Wait for layout
+        setTimeout(() => {
+            this.generateRandomPath();
+            this.updateWorm();
+        }, 100);
 
-        // Recalculate on resize
         window.addEventListener('resize', () => {
-            this.generatePath();
-            this.updatePathProgress(this.currentProgress);
+            this.generateRandomPath();
+            this.updateWorm();
         });
+
+        // Scroll listener
+        window.addEventListener('scroll', () => {
+            this.updateWorm();
+        }, { passive: true });
     }
 
-    collectSections() {
-        this.sections = Array.from(document.querySelectorAll('.section')).map(section => {
-            const rect = section.getBoundingClientRect();
-            return {
-                id: section.id,
-                element: section,
-                top: rect.top + window.scrollY,
-                height: rect.height,
-                centerX: window.innerWidth / 2,
-                centerY: rect.top + window.scrollY + rect.height / 2
-            };
-        });
-    }
+    generateRandomPath() {
+        // Start below Hero
+        const hero = document.querySelector('.hero');
+        const startY = hero ? (hero.offsetTop + hero.offsetHeight) : 0;
+        const endY = document.documentElement.scrollHeight;
 
-    generatePath() {
-        // Recollect section positions
-        this.collectSections();
+        const centerX = window.innerWidth / 2;
 
-        if (this.sections.length < 2) return;
+        this.points = [];
 
-        const points = [];
-        const padding = 100;
-        const curveIntensity = 150;
+        // Start point
+        this.points.push({ x: centerX, y: startY });
 
-        // Generate connection points between sections
-        this.sections.forEach((section, index) => {
-            const isEven = index % 2 === 0;
-            const xOffset = isEven ? -curveIntensity : curveIntensity;
+        // Generate random control points down the page
+        // Use fewer points to create large, sweeping curves
+        const step = 400; // Vertical distance between main turns
 
-            // Entry point for section
-            points.push({
-                x: window.innerWidth / 2 + xOffset,
-                y: section.top + padding
-            });
+        for (let y = startY + step; y < endY; y += step) {
+            // Random horizontal position within 80% of width
+            // Avoid extreme edges
+            const margin = window.innerWidth * 0.1;
+            const width = window.innerWidth * 0.8;
+            const x = margin + Math.random() * width;
 
-            // Exit point for section
-            points.push({
-                x: window.innerWidth / 2 - xOffset,
-                y: section.top + section.height - padding
-            });
-        });
+            // Add point
+            this.points.push({ x, y });
+        }
 
-        // Generate SVG path
-        if (points.length > 0) {
-            this.pathData = this.createSmoothPath(points);
-            this.path.setAttribute('d', this.pathData);
+        // End point
+        this.points.push({ x: centerX, y: endY });
+
+        // Create Smooth Cubic Bezier Path from points
+        if (this.points.length > 1) {
+            let d = `M ${this.points[0].x} ${this.points[0].y}`;
+
+            // Catmull-Rom spline to Bezier conversion or similar smoothing
+            // Simple smoothing: Use midpoints as control points?
+            // Actually, to get "circular/curvy" look, we need control points.
+            // Let's use a technique to smooth through points.
+
+            for (let i = 0; i < this.points.length - 1; i++) {
+                const p0 = (i > 0) ? this.points[i - 1] : this.points[0];
+                const p1 = this.points[i];
+                const p2 = this.points[i + 1];
+                const p3 = (i < this.points.length - 2) ? this.points[i + 2] : p2;
+
+                // Catmull-Rom to Cubic Bezier conversion math
+                const cp1x = p1.x + (p2.x - p0.x) / 6;
+                const cp1y = p1.y + (p2.y - p0.y) / 6;
+
+                const cp2x = p2.x - (p3.x - p1.x) / 6;
+                const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+                d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2.x} ${p2.y}`;
+            }
+
+            this.path.setAttribute('d', d);
             this.pathLength = this.path.getTotalLength();
 
-            // Set initial state (hidden)
             this.path.style.strokeDasharray = this.pathLength;
             this.path.style.strokeDashoffset = this.pathLength;
         }
     }
 
-    createSmoothPath(points) {
-        if (points.length < 2) return '';
+    updateWorm() {
+        if (!this.pathLength) return;
 
-        let path = `M ${points[0].x} ${points[0].y}`;
+        // "Head" stays in viewport center
+        const viewportCenterY = window.scrollY + (window.innerHeight / 2);
+        const hero = document.querySelector('.hero');
+        const startY = hero ? (hero.offsetTop + hero.offsetHeight) : 0;
 
-        for (let i = 1; i < points.length; i++) {
-            const prev = points[i - 1];
-            const curr = points[i];
-
-            // Calculate control points for smooth curve
-            const midY = (prev.y + curr.y) / 2;
-
-            // Use cubic bezier for smooth curves
-            path += ` C ${prev.x} ${midY}, ${curr.x} ${midY}, ${curr.x} ${curr.y}`;
-        }
-
-        return path;
-    }
-
-    setupScrollAnimation() {
-        // Use GSAP ScrollTrigger if available
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.to(this, {
-                scrollTrigger: {
-                    trigger: document.body,
-                    start: 'top top',
-                    end: 'bottom bottom',
-                    scrub: 1,
-                    onUpdate: (self) => {
-                        this.updatePathProgress(self.progress);
-                    }
-                },
-                ease: 'none'
-            });
-        } else {
-            // Fallback to vanilla scroll listener
-            window.addEventListener('scroll', () => {
-                const scrollProgress = window.scrollY / (document.body.scrollHeight - window.innerHeight);
-                this.updatePathProgress(scrollProgress);
-            });
-        }
-    }
-
-    updatePathProgress(progress) {
-        this.currentProgress = progress;
-
-        if (!this.path || !this.pathLength) return;
-
-        // Draw path based on scroll progress
-        const drawLength = this.pathLength * progress;
-        this.path.style.strokeDashoffset = this.pathLength - drawLength;
-
-        // Update dot position
-        this.updateDotPosition(progress);
-    }
-
-    setupDotAnimation() {
-        if (!this.dot) return;
-
-        // Initial hide
-        this.dot.style.opacity = '0';
-    }
-
-    updateDotPosition(progress) {
-        if (!this.dot || !this.path || progress === 0) {
-            if (this.dot) this.dot.style.opacity = '0';
+        if (viewportCenterY < startY) {
+            this.path.style.strokeDashoffset = this.pathLength;
+            this.head.style.opacity = 0;
             return;
         }
+
+        const totalDist = document.documentElement.scrollHeight - startY;
+        const currentDist = viewportCenterY - startY;
+        const ratio = Math.max(0, Math.min(1, currentDist / totalDist));
+
+        const drawLen = this.pathLength * ratio;
+        this.path.style.strokeDashoffset = this.pathLength - drawLen;
 
         try {
-            // Get point along path
-            const point = this.path.getPointAtLength(this.pathLength * progress);
-
-            this.dot.setAttribute('cx', point.x);
-            this.dot.setAttribute('cy', point.y);
-            this.dot.style.opacity = '1';
-            this.dot.classList.add('active');
-        } catch (e) {
-            // Path might not be ready
-        }
-    }
-
-    // Public API: Connect specific sections with custom style
-    connectSections(fromId, toId, options = {}) {
-        const fromSection = document.getElementById(fromId);
-        const toSection = document.getElementById(toId);
-
-        if (!fromSection || !toSection) {
-            console.warn(`Sections not found: ${fromId}, ${toId}`);
-            return;
-        }
-
-        const style = options.style || 'curved';
-
-        // Update section order if needed
-        const fromIndex = this.sections.findIndex(s => s.id === fromId);
-        const toIndex = this.sections.findIndex(s => s.id === toId);
-
-        if (fromIndex > -1 && toIndex > -1) {
-            // Mark these as connected
-            this.sections[fromIndex].connectedTo = toId;
-            this.sections[toIndex].connectedFrom = fromId;
-        }
-
-        // Regenerate path with new connections
-        this.generatePath();
-    }
-
-    // Add pulse effect to thread
-    pulseThread() {
-        if (!this.path) return;
-
-        this.path.classList.add('pulsing');
-
-        setTimeout(() => {
-            this.path.classList.remove('pulsing');
-        }, 2000);
-    }
-
-    // Set thread visibility
-    setVisible(visible) {
-        if (!this.container) return;
-
-        this.container.style.opacity = visible ? '1' : '0';
-        this.container.style.transition = 'opacity 0.5s ease';
-    }
-
-    // Set custom colors
-    setColors(startColor, endColor) {
-        const gradient = document.getElementById('thread-gradient');
-        if (!gradient) return;
-
-        const stops = gradient.querySelectorAll('stop');
-        if (stops.length >= 2) {
-            stops[0].style.stopColor = startColor;
-            stops[stops.length - 1].style.stopColor = endColor;
-        }
+            const point = this.path.getPointAtLength(drawLen);
+            this.head.setAttribute('cx', point.x);
+            this.head.setAttribute('cy', point.y);
+            this.head.style.opacity = 1;
+        } catch (e) { }
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    new WormSystem();
+});
