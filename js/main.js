@@ -1,229 +1,216 @@
-/* ═══════════════════════════════════════════════════════════════════════════
-   MAIN APPLICATION ENTRY POINT
-   Initializes all modules and coordinates animations
-   ═══════════════════════════════════════════════════════════════════════════ */
+// Register ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
 
-import { ThreeBackground } from './three-setup.js';
-import { ScrollEngine } from './scroll-engine.js';
-import { ThreadSystem } from './thread-system.js';
-import { EffectsLibrary } from './effects-library.js';
+// Hide loader
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        initAnimations();
+    }, 500);
+});
 
-class PortfolioApp {
-    constructor() {
-        this.threeBackground = null;
-        this.scrollEngine = null;
-        this.threadSystem = null;
-        this.effects = null;
+function initAnimations() {
+    // Hero text reveal
+    gsap.to('.hero h1 .line', {
+        y: 0,
+        opacity: 1,
+        duration: 1,
+        stagger: 0.2,
+        ease: 'power4.out',
+        delay: 0.2
+    });
 
-        // Wait for DOM
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => this.init());
-        } else {
-            this.init();
+    gsap.to('.hero-subtitle', {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay: 0.8,
+        ease: 'power3.out'
+    });
+
+    gsap.to('.hero-cta', {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        delay: 1,
+        ease: 'power3.out'
+    });
+
+    // Flowing lines animation
+    gsap.to('.flow-line-1 path', {
+        strokeDashoffset: 0,
+        duration: 2,
+        ease: 'power2.inOut',
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top center',
+            end: 'bottom center',
+            scrub: 1
         }
-    }
+    });
 
-    init() {
-        console.log('🚀 Portfolio initializing...');
-
-        // Initialize modules
-        this.initThreeBackground();
-        this.initScrollEngine();
-        this.initThreadSystem();
-        this.initEffects();
-        this.initInteractiveElements();
-        this.setupSmoothScroll();
-
-        console.log('✨ Portfolio ready!');
-    }
-
-    initThreeBackground() {
-        try {
-            this.threeBackground = new ThreeBackground('bg-canvas');
-            console.log('✓ Three.js background initialized');
-        } catch (e) {
-            console.warn('Three.js background failed:', e);
+    gsap.to('.flow-line-2 path', {
+        strokeDashoffset: 0,
+        duration: 2,
+        ease: 'power2.inOut',
+        scrollTrigger: {
+            trigger: '.about',
+            start: 'top 80%',
+            end: 'center center',
+            scrub: 1
         }
-    }
+    });
 
-    initScrollEngine() {
-        try {
-            this.scrollEngine = new ScrollEngine();
-            console.log('✓ Scroll engine initialized');
-        } catch (e) {
-            console.warn('Scroll engine failed:', e);
+    // About section
+    gsap.to('.about-visual', {
+        scale: 1,
+        opacity: 1,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+            trigger: '.about',
+            start: 'top 70%',
+            toggleActions: 'play none none reverse'
         }
-    }
+    });
 
-    initThreadSystem() {
-        try {
-            this.threadSystem = new ThreadSystem('thread-container');
-            console.log('✓ Thread system initialized');
-        } catch (e) {
-            console.warn('Thread system failed:', e);
-        }
-    }
-
-    initEffects() {
-        try {
-            this.effects = new EffectsLibrary();
-
-            // Initialize text displacement
-            this.effects.initTextDisplacement();
-
-            // Add tilt effect to project cards
-            const projectCards = document.querySelectorAll('.project-card');
-            projectCards.forEach(card => {
-                this.effects.tiltEffect(card, { maxTilt: 10 });
-            });
-
-            // Add tilt to skill cards
-            const skillCards = document.querySelectorAll('.skill-card');
-            skillCards.forEach(card => {
-                this.effects.tiltEffect(card, { maxTilt: 8, scale: 1.02 });
-            });
-
-            console.log('✓ Effects library initialized');
-        } catch (e) {
-            console.warn('Effects library failed:', e);
-        }
-    }
-
-    initInteractiveElements() {
-        // Add click effect to buttons
-        const buttons = document.querySelectorAll('.btn');
-        buttons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                if (this.effects) {
-                    this.effects.particleBurst(e.clientX, e.clientY, {
-                        count: 15,
-                        spread: 80
-                    });
-                }
-            });
-        });
-
-        // Magnetic effect on contact links
-        const contactLinks = document.querySelectorAll('.contact-link');
-        contactLinks.forEach(link => {
-            if (this.effects) {
-                this.effects.magneticEffect(link, { strength: 0.2 });
+    // Counter animation
+    const counters = document.querySelectorAll('.counter');
+    counters.forEach(counter => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        gsap.to(counter, {
+            innerHTML: target + '+',
+            duration: 2,
+            snap: { innerHTML: 1 },
+            ease: 'power2.out',
+            scrollTrigger: {
+                trigger: counter,
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
             }
         });
+    });
 
-        // Hero animation trigger
-        this.animateHero();
-    }
-
-    animateHero() {
-        // Stagger animate hero elements on load
-        const heroElements = document.querySelectorAll('.hero__text-container .text-animate');
-
-        if (typeof gsap !== 'undefined') {
-            gsap.fromTo(heroElements,
-                {
-                    opacity: 0,
-                    y: 40,
-                    filter: 'blur(10px)'
-                },
-                {
-                    opacity: 1,
-                    y: 0,
-                    filter: 'blur(0px)',
-                    duration: 0.8,
-                    stagger: 0.15,
-                    ease: 'power3.out',
-                    delay: 0.5,
-                    onComplete: () => {
-                        heroElements.forEach(el => el.classList.add('visible'));
-                    }
-                }
-            );
-
-            // Animate floating shapes
-            const shapes = document.querySelectorAll('.shape');
-            gsap.fromTo(shapes,
-                { scale: 0, opacity: 0, rotation: -180 },
-                {
-                    scale: 1,
-                    opacity: 0.6,
-                    rotation: 0,
-                    duration: 1,
-                    stagger: 0.2,
-                    ease: 'back.out(1.7)',
-                    delay: 1
-                }
-            );
+    // Section flow line
+    gsap.to('.flow-svg path', {
+        strokeDashoffset: 0,
+        duration: 2,
+        ease: 'power2.inOut',
+        scrollTrigger: {
+            trigger: '.projects',
+            start: 'top 80%',
+            end: 'bottom center',
+            scrub: 1
         }
-    }
+    });
 
-    setupSmoothScroll() {
-        // Smooth scroll for anchor links
-        const anchors = document.querySelectorAll('a[href^="#"]');
+    // Project cards entrance — set hidden via JS, then reveal once
+    gsap.utils.toArray('.project-card').forEach((card, i) => {
+        // Set initial hidden state via JS (not CSS, so resets don't revert to hidden)
+        gsap.set(card, { y: 50, opacity: 0 });
 
-        anchors.forEach(anchor => {
-            anchor.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = anchor.getAttribute('href');
-                const target = document.querySelector(targetId);
-
-                if (target) {
-                    const offset = 50;
-                    const targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
-
-                    if (typeof gsap !== 'undefined') {
-                        gsap.to(window, {
-                            scrollTo: { y: targetPosition, autoKill: false },
-                            duration: 1,
-                            ease: 'power3.inOut'
-                        });
-                    } else {
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-                    }
-
-                    // Pulse thread on navigation
-                    if (this.threadSystem) {
-                        this.threadSystem.pulseThread();
-                    }
-                }
-            });
+        gsap.to(card, {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            delay: i * 0.1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 85%',
+                toggleActions: 'play none none none'  // play once, never reverse
+            },
+            onComplete: () => {
+                // After reveal, clear GSAP transform so tilt has a clean slate
+                gsap.set(card, { clearProps: 'y,opacity' });
+                card.dataset.revealed = 'true';
+            }
         });
-    }
+    });
 
-    // Public API for adding effects to new sections
-    addSection(sectionId, options = {}) {
-        const section = document.getElementById(sectionId);
-        if (!section) return;
-
-        // Add to scroll engine
-        if (this.scrollEngine) {
-            this.scrollEngine.addEffect(sectionId, options.effect || 'fade-up', options);
+    // Text reveal parallax
+    gsap.to('.reveal-line', {
+        x: '20%',
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.text-reveal',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
         }
+    });
 
-        // Regenerate thread
-        if (this.threadSystem) {
-            this.threadSystem.generatePath();
+    // Parallax for about visual
+    gsap.to('.about-visual', {
+        y: -50,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.about',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
         }
-
-        // Refresh ScrollTrigger
-        if (typeof ScrollTrigger !== 'undefined') {
-            ScrollTrigger.refresh();
-        }
-    }
-
-    // Connect sections with thread
-    connectSectionThread(fromId, toId, style = 'curved') {
-        if (this.threadSystem) {
-            this.threadSystem.connectSections(fromId, toId, { style });
-        }
-    }
+    });
 }
 
-// Initialize app
-const app = new PortfolioApp();
+// Smooth scroll for navigation
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
 
-// Expose to window for manual control
-window.portfolioApp = app;
+// Enhanced 3D tilt + glare effect for project cards (disabled during drag)
+// ONLY uses rotateX, rotateY, and z — never x or y, to avoid conflicts
+document.querySelectorAll('.project-card').forEach(card => {
+    // Inject glare overlay
+    const glare = document.createElement('div');
+    glare.classList.add('card-glare');
+    card.appendChild(glare);
+
+    card.addEventListener('mouseenter', () => {
+        if (window._dragGridActive) return;
+        glare.style.opacity = '1';
+    });
+
+    card.addEventListener('mousemove', (e) => {
+        if (window._dragGridActive) return;
+
+        const rect = card.getBoundingClientRect();
+        const px = e.clientX - rect.left;
+        const py = e.clientY - rect.top;
+        const w = rect.width;
+        const h = rect.height;
+
+        // Normalized -1 to 1
+        const nx = (px / w - 0.5) * 2;
+        const ny = (py / h - 0.5) * 2;
+
+        const tiltX = -ny * 10;   // tilt up/down
+        const tiltY = nx * 10;    // tilt left/right
+
+        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(15px)`;
+
+        // Move glare to cursor position
+        glare.style.background = `radial-gradient(circle at ${px}px ${py}px, rgba(255,255,255,0.25) 0%, transparent 60%)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+        if (window._dragGridActive) return;
+
+        // Spring back — use direct style for consistency
+        card.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+
+        // Remove transition after it completes so it doesn't interfere with mousemove
+        setTimeout(() => {
+            card.style.transition = 'box-shadow 0.3s ease';
+        }, 450);
+
+        glare.style.opacity = '0';
+    });
+});

@@ -1,570 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Naumisharanya Tirth | ML Portfolio</title>
+
+    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        :root {
-            --bg-color: #f5f5f7;
-            --text-primary: #1a1a1a;
-            --text-secondary: #666;
-            --accent-blue: #3b82f6;
-            --accent-cyan: #06b6d4;
-            --card-bg: #ffffff;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 2rem 4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            mix-blend-mode: difference;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: white;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-right {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .nav-btn {
-            padding: 0.75rem 1.5rem;
-            border-radius: 50px;
-            border: 1px solid rgba(255,255,255,0.3);
-            background: rgba(255,255,255,0.1);
-            color: white;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .nav-btn:hover {
-            background: white;
-            color: black;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-content {
-            max-width: 900px;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 8vw, 7rem);
-            font-weight: 700;
-            line-height: 1.05;
-            letter-spacing: -0.03em;
-            margin-bottom: 2rem;
-            overflow: hidden;
-        }
-
-        .hero h1 .line {
-            display: block;
-            transform: translateY(100%);
-            opacity: 0;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1rem;
-            opacity: 0;
-            transform: translateY(30px);
-        }
-
-        .cta-primary {
-            padding: 1rem 2rem;
-            background: var(--text-primary);
-            color: white;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: transform 0.3s ease;
-        }
-
-        .cta-secondary {
-            padding: 1rem 2rem;
-            border: 1px solid var(--text-primary);
-            color: var(--text-primary);
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .cta-primary:hover, .cta-secondary:hover {
-            transform: scale(1.05);
-        }
-
-        /* Animated Flowing Lines */
-        .flow-line {
-            position: absolute;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .flow-line svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .flow-line path {
-            fill: none;
-            stroke: var(--accent-blue);
-            stroke-width: 3;
-            stroke-linecap: round;
-            stroke-dasharray: 2000;
-            stroke-dashoffset: 2000;
-        }
-
-        .flow-line-1 {
-            top: 20%;
-            right: -10%;
-            width: 60%;
-            height: 400px;
-            opacity: 0.6;
-        }
-
-        .flow-line-2 {
-            top: 60%;
-            left: -5%;
-            width: 50%;
-            height: 300px;
-            opacity: 0.4;
-        }
-
-        /* About Section */
-        .about {
-            padding: 10rem 4rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: 1400px;
-            margin: 0 auto;
-            align-items: center;
-        }
-
-        .about-visual {
-            position: relative;
-            height: 500px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 24px;
-            overflow: hidden;
-            transform: scale(0.8);
-            opacity: 0;
-        }
-
-        .about-visual::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/></svg>');
-            background-size: 200px;
-            animation: float 20s linear infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(-200px, -200px); }
-        }
-
-        .about-content h2 {
-            font-size: clamp(2rem, 4vw, 3.5rem);
-            font-weight: 700;
-            margin-bottom: 2rem;
-            line-height: 1.2;
-        }
-
-        .about-content p {
-            font-size: 1.125rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-        }
-
-        .stats {
-            display: flex;
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .stat-item h3 {
-            font-size: 3rem;
-            font-weight: 700;
-            color: var(--accent-blue);
-        }
-
-        .stat-item p {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        /* Flow Line Through Section */
-        .section-flow {
-            position: relative;
-            padding: 0 4rem;
-        }
-
-        .flow-svg {
-            position: absolute;
-            top: -200px;
-            left: 0;
-            width: 100%;
-            height: 600px;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .flow-svg path {
-            fill: none;
-            stroke: var(--accent-cyan);
-            stroke-width: 4;
-            stroke-linecap: round;
-            stroke-dasharray: 3000;
-            stroke-dashoffset: 3000;
-        }
-
-        /* Projects Section with Auto-Tiling */
-        .projects {
-            padding: 8rem 4rem;
-            position: relative;
-        }
-
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            margin-bottom: 4rem;
-            max-width: 1400px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .section-header h2 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-        }
-
-        .section-header p {
-            color: var(--text-secondary);
-            max-width: 400px;
-            text-align: right;
-        }
-
-        /* Auto-Tiling Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border-radius: 24px;
-            overflow: hidden;
-            position: relative;
-            cursor: pointer;
-            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            opacity: 0;
-            transform: translateY(50px);
-        }
-
-        .project-card:nth-child(3n+1) {
-            grid-row: span 2;
-        }
-
-        .project-card:nth-child(4n+2) {
-            transform: translateY(30px);
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.15);
-        }
-
-        .project-image {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-card:nth-child(3n+1) .project-image {
-            height: 100%;
-            min-height: 500px;
-        }
-
-        .project-image::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
-            transform: translateX(-100%);
-            transition: transform 0.6s ease;
-        }
-
-        .project-card:hover .project-image::before {
-            transform: translateX(100%);
-        }
-
-        .project-content {
-            padding: 2rem;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            color: white;
-            transform: translateY(20px);
-            opacity: 0;
-            transition: all 0.4s ease;
-        }
-
-        .project-card:hover .project-content {
-            transform: translateY(0);
-            opacity: 1;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            padding: 0.25rem 0.75rem;
-            background: rgba(255,255,255,0.2);
-            border-radius: 50px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .project-content h3 {
-            font-size: 1.75rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .project-content p {
-            font-size: 0.875rem;
-            opacity: 0.8;
-        }
-
-        /* Text Reveal Animation */
-        .text-reveal {
-            position: relative;
-            padding: 10rem 4rem;
-            overflow: hidden;
-        }
-
-        .text-reveal-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 2;
-        }
-
-        .text-reveal h2 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-        }
-
-        .text-reveal p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            max-width: 600px;
-        }
-
-        .reveal-line {
-            position: absolute;
-            width: 200%;
-            height: 400px;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .reveal-line svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .reveal-line path {
-            fill: none;
-            stroke: var(--accent-cyan);
-            stroke-width: 3;
-            stroke-linecap: round;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 8rem 4rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .contact h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .contact p {
-            color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-size: 1.125rem;
-        }
-
-        .contact-btn {
-            display: inline-block;
-            padding: 1.25rem 3rem;
-            background: var(--text-primary);
-            color: white;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.125rem;
-            transition: all 0.3s ease;
-        }
-
-        .contact-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1.5rem;
-            }
-
-            .hero, .about, .projects, .text-reveal, .contact {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .project-card:nth-child(3n+1) {
-                grid-row: span 1;
-            }
-
-            .project-card:nth-child(4n+2) {
-                transform: none;
-            }
-
-            .stats {
-                flex-direction: column;
-                gap: 1.5rem;
-            }
-        }
-
-        /* Smooth scroll behavior for anchor links */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* Loading animation */
-        .loader {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-color);
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.5s ease;
-        }
-
-        .loader.hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
-
-        .loader-text {
-            font-size: 2rem;
-            font-weight: 700;
-            animation: pulse 1.5s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
-        }
-    </style>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
     <!-- Loader -->
     <div class="loader" id="loader">
@@ -575,7 +24,8 @@
     <nav>
         <div class="logo">NT</div>
         <div class="nav-right">
-            <button class="nav-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Let's Talk</button>
+            <button class="nav-btn"
+                onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Let's Talk</button>
             <button class="nav-btn">Menu</button>
         </div>
     </nav>
@@ -587,14 +37,15 @@
                 <path d="M 0 200 Q 200 100 400 200 T 800 200" />
             </svg>
         </div>
-        
+
         <div class="hero-content">
             <h1>
                 <span class="line">Hello, I'm</span>
                 <span class="line">Naumisharanya</span>
                 <span class="line">Tirth</span>
             </h1>
-            <p class="hero-subtitle">Machine Learning Enthusiast exploring the intersection of data, algorithms, and intelligent systems. Currently learning, building, and breaking things.</p>
+            <p class="hero-subtitle">Machine Learning Enthusiast exploring the intersection of data, algorithms, and
+                intelligent systems. Currently learning, building, and breaking things.</p>
             <div class="hero-cta">
                 <a href="#projects" class="cta-primary">View Projects</a>
                 <a href="#contact" class="cta-secondary">Get in Touch</a>
@@ -614,9 +65,12 @@
             <div class="about-visual"></div>
             <div class="about-content">
                 <h2>The Journey So Far</h2>
-                <p>I'm a student diving deep into the world of <strong>Machine Learning</strong>. Not a scientist yet, but definitely on the path! I spend my days experimenting with neural networks, breaking datasets, and occasionally wondering why my model is overfitting... again.</p>
-                <p>My toolkit includes <strong>Python, TensorFlow, PyTorch</strong>, and a healthy dose of Stack Overflow. I believe in learning by building – every project is a new puzzle to solve.</p>
-                
+                <p>I'm a student diving deep into the world of <strong>Machine Learning</strong>. Not a scientist yet,
+                    but definitely on the path! I spend my days experimenting with neural networks, breaking datasets,
+                    and occasionally wondering why my model is overfitting... again.</p>
+                <p>My toolkit includes <strong>Python, TensorFlow, PyTorch</strong>, and a healthy dose of Stack
+                    Overflow. I believe in learning by building – every project is a new puzzle to solve.</p>
+
                 <div class="stats">
                     <div class="stat-item">
                         <h3 class="counter" data-target="10">0</h3>
@@ -635,7 +89,7 @@
         </div>
     </section>
 
-    <!-- Projects Section with Auto-Tiling -->
+    <!-- Projects Section -->
     <section class="projects" id="projects">
         <div class="section-flow">
             <svg class="flow-svg" viewBox="0 0 1200 600" preserveAspectRatio="none">
@@ -651,7 +105,9 @@
         <div class="projects-grid">
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">🖼️</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        🖼️</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -660,13 +116,16 @@
                         <span class="tag">CNN</span>
                     </div>
                     <h3>Image Classifier</h3>
-                    <p>CNN-based image classification model trained on custom dataset. Achieves 94% accuracy on test set.</p>
+                    <p>CNN-based image classification model trained on custom dataset. Achieves 94% accuracy on test
+                        set.</p>
                 </div>
             </article>
 
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">💭</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        💭</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -675,13 +134,16 @@
                         <span class="tag">PyTorch</span>
                     </div>
                     <h3>Sentiment Analyzer</h3>
-                    <p>NLP model for sentiment analysis on social media data. Uses BERT fine-tuning for better accuracy.</p>
+                    <p>NLP model for sentiment analysis on social media data. Uses BERT fine-tuning for better accuracy.
+                    </p>
                 </div>
             </article>
 
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">📈</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        📈</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -696,7 +158,9 @@
 
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">🤖</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        🤖</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -711,7 +175,9 @@
 
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">📝</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        📝</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -726,7 +192,9 @@
 
             <article class="project-card">
                 <div class="project-image" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
-                    <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">🎯</div>
+                    <div
+                        style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white; opacity: 0.3;">
+                        🎯</div>
                 </div>
                 <div class="project-content">
                     <div class="project-tags">
@@ -748,10 +216,11 @@
                 <path d="M 0 200 Q 300 50 600 200 T 1200 200" />
             </svg>
         </div>
-        
+
         <div class="text-reveal-content">
             <h2>Connecting Ideas to<br>Uniquely Crafted<br>Experiences</h2>
-            <p>At the intersection of data and creativity, I believe in building solutions that not only work but inspire. Every model tells a story, every prediction opens a possibility.</p>
+            <p>At the intersection of data and creativity, I believe in building solutions that not only work but
+                inspire. Every model tells a story, every prediction opens a possibility.</p>
         </div>
     </section>
 
@@ -759,188 +228,12 @@
     <section class="contact" id="contact">
         <h2>Got an interesting project?</h2>
         <p>Want to collaborate? Or just want to say hi? Feel free to reach out!</p>
-        <a href="mailto:your.email@example.com" class="contact-btn">Let's Talk</a>
+        <a href="mailto:ntirth005@gmail.com" class="contact-btn">Let's Talk</a>
     </section>
 
-    <script>
-        // Register ScrollTrigger
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Hide loader
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('loader').classList.add('hidden');
-                initAnimations();
-            }, 500);
-        });
-
-        function initAnimations() {
-            // Hero text reveal
-            gsap.to('.hero h1 .line', {
-                y: 0,
-                opacity: 1,
-                duration: 1,
-                stagger: 0.2,
-                ease: 'power4.out',
-                delay: 0.2
-            });
-
-            gsap.to('.hero-subtitle', {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                delay: 0.8,
-                ease: 'power3.out'
-            });
-
-            gsap.to('.hero-cta', {
-                y: 0,
-                opacity: 1,
-                duration: 0.8,
-                delay: 1,
-                ease: 'power3.out'
-            });
-
-            // Flowing lines animation
-            gsap.to('.flow-line-1 path', {
-                strokeDashoffset: 0,
-                duration: 2,
-                ease: 'power2.inOut',
-                scrollTrigger: {
-                    trigger: '.hero',
-                    start: 'top center',
-                    end: 'bottom center',
-                    scrub: 1
-                }
-            });
-
-            gsap.to('.flow-line-2 path', {
-                strokeDashoffset: 0,
-                duration: 2,
-                ease: 'power2.inOut',
-                scrollTrigger: {
-                    trigger: '.about',
-                    start: 'top 80%',
-                    end: 'center center',
-                    scrub: 1
-                }
-            });
-
-            // About section
-            gsap.to('.about-visual', {
-                scale: 1,
-                opacity: 1,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: '.about',
-                    start: 'top 70%',
-                    toggleActions: 'play none none reverse'
-                }
-            });
-
-            // Counter animation
-            const counters = document.querySelectorAll('.counter');
-            counters.forEach(counter => {
-                const target = parseInt(counter.getAttribute('data-target'));
-                gsap.to(counter, {
-                    innerHTML: target + '+',
-                    duration: 2,
-                    snap: { innerHTML: 1 },
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: counter,
-                        start: 'top 80%',
-                        toggleActions: 'play none none reverse'
-                    }
-                });
-            });
-
-            // Section flow line
-            gsap.to('.flow-svg path', {
-                strokeDashoffset: 0,
-                duration: 2,
-                ease: 'power2.inOut',
-                scrollTrigger: {
-                    trigger: '.projects',
-                    start: 'top 80%',
-                    end: 'bottom center',
-                    scrub: 1
-                }
-            });
-
-            // Project cards auto-tiling entrance
-            gsap.utils.toArray('.project-card').forEach((card, i) => {
-                gsap.to(card, {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.8,
-                    delay: i * 0.1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: card,
-                        start: 'top 85%',
-                        toggleActions: 'play none none reverse'
-                    }
-                });
-            });
-
-            // Text reveal parallax
-            gsap.to('.reveal-line', {
-                x: '20%',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.text-reveal',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 1
-                }
-            });
-
-            // Parallax for about visual
-            gsap.to('.about-visual', {
-                y: -50,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: '.about',
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 1
-                }
-            });
-        }
-
-        // Smooth scroll for navigation
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Mouse follow effect for project cards
-        document.querySelectorAll('.project-card').forEach(card => {
-            card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-                
-                const rotateX = (y - centerY) / 20;
-                const rotateY = (centerX - x) / 20;
-                
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
-            });
-            
-            card.addEventListener('mouseleave', () => {
-                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
-            });
-        });
-    </script>
+    <!-- JavaScript -->
+    <script src="js/drag-grid.js"></script>
+    <script src="js/main.js"></script>
 </body>
+
 </html>
