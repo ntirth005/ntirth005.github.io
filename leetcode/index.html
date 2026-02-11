@@ -16,16 +16,32 @@
     <link rel="stylesheet" href="../css/style.css">
 
     <style>
-        .leet-section {
-            height: 100vh;
+        html,
+        body {
+            margin: 0;
+            padding: 0;
             width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            /* Mobile friendly */
+            overflow: hidden;
+            position: fixed;
+            /* Prevent mobile bounce */
+            inset: 0;
+        }
+
+        .leet-section {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            position: relative;
-            padding: 2rem;
-            overflow: hidden;
+            padding: 1rem;
+            z-index: 10;
         }
 
         .leet-card {
@@ -33,27 +49,27 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            border-radius: 24px;
-            padding: 2.5rem;
+            border-radius: 20px;
+            padding: 1.5rem;
             max-width: 900px;
-            width: 100%;
+            width: 95%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.5rem;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            gap: 1rem;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
             transform: translateY(20px);
             opacity: 0;
             animation: fadeInUp 0.8s ease-out forwards 0.2s;
-            max-height: 85vh;
+            max-height: 90vh;
             /* Prevent card from overflowing */
         }
 
         .leet-title {
-            font-size: clamp(2rem, 4vw, 3rem);
+            font-size: clamp(1.8rem, 4vw, 3rem);
             /* Slightly smaller */
             font-weight: 700;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
             text-align: center;
             background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-blue) 100%);
             -webkit-background-clip: text;
@@ -66,10 +82,10 @@
 
         .leet-subtitle {
             color: var(--text-secondary);
-            font-size: 1rem;
+            font-size: 0.9rem;
             /* Smaller subtitle */
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
             max-width: 600px;
             opacity: 0;
             transform: translateY(20px);
@@ -81,7 +97,7 @@
             display: flex;
             justify-content: center;
             transition: transform 0.3s ease;
-            max-height: 50vh;
+            max-height: 55vh;
             /* Limit image container height */
             overflow: hidden;
             /* Ensure image fits */
