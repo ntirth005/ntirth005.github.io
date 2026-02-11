@@ -2,12 +2,23 @@
 gsap.registerPlugin(ScrollTrigger);
 
 // Hide loader
-window.addEventListener('load', () => {
+// Hide loader - Modified to be controlled by content-loader
+// window.addEventListener('load', () => {
+//     setTimeout(() => {
+//         document.getElementById('loader').classList.add('hidden');
+//         initAnimations();
+//     }, 500);
+// });
+
+window.initAnimations = initAnimations;
+
+function hideLoader() {
     setTimeout(() => {
-        document.getElementById('loader').classList.add('hidden');
-        initAnimations();
+        const loader = document.getElementById('loader');
+        if (loader) loader.classList.add('hidden');
     }, 500);
-});
+}
+window.hideLoader = hideLoader;
 
 function initAnimations() {
     // Hero text reveal
@@ -166,51 +177,67 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 // Enhanced 3D tilt + glare effect for project cards (disabled during drag)
 // ONLY uses rotateX, rotateY, and z — never x or y, to avoid conflicts
-document.querySelectorAll('.project-card').forEach(card => {
-    // Inject glare overlay
-    const glare = document.createElement('div');
-    glare.classList.add('card-glare');
-    card.appendChild(glare);
+function initProjectCards() {
+    document.querySelectorAll('.project-card').forEach(card => {
+        // Prevent double binding
+        if (card.dataset.effectBound) return;
+        card.dataset.effectBound = 'true';
 
-    card.addEventListener('mouseenter', () => {
-        if (window._dragGridActive) return;
-        glare.style.opacity = '1';
+        // Inject glare overlay if not present
+        if (!card.querySelector('.card-glare')) {
+            const glare = document.createElement('div');
+            glare.classList.add('card-glare');
+            card.appendChild(glare);
+        }
+
+        const glare = card.querySelector('.card-glare');
+
+        card.addEventListener('mouseenter', () => {
+            if (window._dragGridActive) return;
+            glare.style.opacity = '1';
+        });
+
+        card.addEventListener('mousemove', (e) => {
+            if (window._dragGridActive) return;
+
+            const rect = card.getBoundingClientRect();
+            const px = e.clientX - rect.left;
+            const py = e.clientY - rect.top;
+            const w = rect.width;
+            const h = rect.height;
+
+            // Normalized -1 to 1
+            const nx = (px / w - 0.5) * 2;
+            const ny = (py / h - 0.5) * 2;
+
+            const tiltX = -ny * 10;   // tilt up/down
+            const tiltY = nx * 10;    // tilt left/right
+
+            card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(15px)`;
+
+            // Move glare to cursor position
+            glare.style.background = `radial-gradient(circle at ${px}px ${py}px, rgba(255,255,255,0.25) 0%, transparent 60%)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            if (window._dragGridActive) return;
+
+            // Spring back — use direct style for consistency
+            card.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+            card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+
+            // Remove transition after it completes so it doesn't interfere with mousemove
+            setTimeout(() => {
+                card.style.transition = 'box-shadow 0.3s ease';
+            }, 450);
+
+            glare.style.opacity = '0';
+        });
     });
+}
 
-    card.addEventListener('mousemove', (e) => {
-        if (window._dragGridActive) return;
+window.initProjectCards = initProjectCards;
+// initProjectCards(); // No need to call here if content-loader calls it, or call it for safety?
+// Actually, if we use content-loader, this runs before content is there, so it does nothing.
+// But if user disables JS or something... well, JS is required.
 
-        const rect = card.getBoundingClientRect();
-        const px = e.clientX - rect.left;
-        const py = e.clientY - rect.top;
-        const w = rect.width;
-        const h = rect.height;
-
-        // Normalized -1 to 1
-        const nx = (px / w - 0.5) * 2;
-        const ny = (py / h - 0.5) * 2;
-
-        const tiltX = -ny * 10;   // tilt up/down
-        const tiltY = nx * 10;    // tilt left/right
-
-        card.style.transform = `perspective(800px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateZ(15px)`;
-
-        // Move glare to cursor position
-        glare.style.background = `radial-gradient(circle at ${px}px ${py}px, rgba(255,255,255,0.25) 0%, transparent 60%)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-        if (window._dragGridActive) return;
-
-        // Spring back — use direct style for consistency
-        card.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
-
-        // Remove transition after it completes so it doesn't interfere with mousemove
-        setTimeout(() => {
-            card.style.transition = 'box-shadow 0.3s ease';
-        }, 450);
-
-        glare.style.opacity = '0';
-    });
-});
