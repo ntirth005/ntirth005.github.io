@@ -23,8 +23,9 @@ hero:
       link: "#contact"
       style: "secondary"
     - text: "Resume"
-      link: "resume.pdf"
+      link: "https://drive.google.com/file/d/1uf8oERxcdzCJUG4ekzBihoG3j8Og3JCM/preview"
       style: "secondary"
+      target: "_blank"
 
 about:
   header: "The Journey So Far"

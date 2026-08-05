@@ -106,11 +106,65 @@ function populateHero(hero) {
     // CTAs
     const ctaContainer = document.querySelector('.hero-cta');
     if (ctaContainer && hero.ctas) {
-        ctaContainer.innerHTML = hero.ctas.map(cta => `
-            <a href="${cta.link}" class="${cta.style === 'primary' ? 'cta-primary' : 'cta-secondary'}">${cta.text}</a>
-        `).join('');
+        ctaContainer.innerHTML = hero.ctas.map(cta => {
+            const isResume = cta.link.endsWith('.pdf') || cta.link.includes('drive.google.com') || cta.text.toLowerCase() === 'resume';
+            const isTargetBlank = cta.target === '_blank' || isResume;
+            const targetAttr = isTargetBlank ? 'target="_blank" rel="noopener noreferrer"' : '';
+            const onclickAttr = isResume ? `onclick="openResumeModal(event, '${cta.link}')"` : '';
+            return `<a href="${cta.link}" class="${cta.style === 'primary' ? 'cta-primary' : 'cta-secondary'}" ${targetAttr} ${onclickAttr}>${cta.text}</a>`;
+        }).join('');
     }
 }
+
+// Modal helper functions for viewing Resume without downloading
+window.openResumeModal = function (e, pdfUrl) {
+    if (e) e.preventDefault();
+    const modal = document.getElementById('resume-modal');
+    const iframe = document.getElementById('resume-iframe');
+    const externalLink = modal ? modal.querySelector('.modal-external-link') : null;
+    const downloadBtn = modal ? document.getElementById('resume-download-btn') : null;
+
+    if (modal && iframe) {
+        iframe.src = pdfUrl;
+
+        // Dynamically compute view and download URLs for Google Drive or local files
+        if (pdfUrl.includes('drive.google.com')) {
+            const driveIdMatch = pdfUrl.match(/\/d\/([^\/]+)/);
+            if (driveIdMatch && driveIdMatch[1]) {
+                const driveId = driveIdMatch[1];
+                if (externalLink) externalLink.href = `https://drive.google.com/file/d/${driveId}/view`;
+                if (downloadBtn) downloadBtn.href = `https://drive.google.com/uc?export=download&id=${driveId}`;
+            }
+        } else {
+            if (externalLink) externalLink.href = pdfUrl;
+            if (downloadBtn) downloadBtn.href = pdfUrl;
+        }
+
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    } else {
+        // Fallback: open in new tab inline
+        window.open(pdfUrl, '_blank', 'noopener,noreferrer');
+    }
+};
+
+window.closeResumeModal = function () {
+    const modal = document.getElementById('resume-modal');
+    const iframe = document.getElementById('resume-iframe');
+    if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (iframe) iframe.src = 'about:blank';
+    }
+};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        window.closeResumeModal();
+    }
+});
 
 function populateAbout(about) {
     if (!about) return;

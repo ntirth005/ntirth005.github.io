@@ -178,6 +178,7 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 // Enhanced 3D tilt + glare effect for project cards (disabled during drag)
 // ONLY uses rotateX, rotateY, and z — never x or y, to avoid conflicts
 function initProjectCards() {
+    if (window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches) return;
     document.querySelectorAll('.project-card').forEach(card => {
         // Prevent double binding
         if (card.dataset.effectBound) return;

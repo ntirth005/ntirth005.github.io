@@ -51,6 +51,9 @@ class DragGrid {
     }
 
     _onPointerDown(e, card) {
+        // Disable drag grid on touch/mobile devices to keep page scrolling smooth
+        if (window.innerWidth <= 768 || window.matchMedia('(hover: none)').matches) return;
+        if (e.type && e.type.startsWith('touch')) return;
         if (e.button && e.button !== 0) return;
         if (this.isDragging) return;
 

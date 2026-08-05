@@ -130,6 +130,42 @@
                 transform: translateY(0);
             }
         }
+
+        @media (max-width: 768px) {
+            html, body {
+                overflow-y: auto !important;
+                position: relative !important;
+                height: auto !important;
+                min-height: 100vh;
+            }
+
+            .leet-section {
+                position: relative;
+                min-height: 100vh;
+                height: auto;
+                padding: 6rem 1rem 3rem 1rem;
+            }
+
+            .leet-card {
+                max-height: none;
+                padding: 1.25rem 1rem;
+            }
+
+            .stats-container {
+                max-height: none;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.75rem;
+            }
+
+            .action-buttons a {
+                text-align: center;
+                width: 100%;
+            }
+        }
     </style>
 </head>
 
