@@ -37,13 +37,13 @@ function applyProjectGridTracks(gridEl, count, openSlotIndex) {
     const activeRow = Math.floor(openSlotIndex / cols);
     if (cols > 1) {
       for (let c = 0; c < cols; c++) {
-        colWeights[c] = c === activeCol ? "1.85fr" : "0.65fr";
+        colWeights[c] = c === activeCol ? "2.05fr" : "0.6fr";
       }
     }
     if (rows > 1) {
-      const inactiveMin = rows >= 3 ? "92px" : "100px";
-      const activeFr = rows >= 3 ? "2.35fr" : "2.15fr";
-      const inactiveFr = rows >= 3 ? "0.7fr" : "0.75fr";
+      const inactiveMin = rows >= 3 ? "84px" : "94px";
+      const activeFr = rows >= 3 ? "2.75fr" : "2.35fr";
+      const inactiveFr = rows >= 3 ? "0.62fr" : "0.68fr";
       for (let r = 0; r < rows; r++) {
         rowWeights[r] = r === activeRow ? `minmax(0, ${activeFr})` : `minmax(${inactiveMin}, ${inactiveFr})`;
       }

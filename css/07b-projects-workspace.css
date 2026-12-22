@@ -473,30 +473,30 @@
   }
 }
 
-@media (max-height: 740px), (max-width: 1023px) {
+@media (max-height: 780px), (max-width: 1023px) {
   .project-acc-card.is-open {
-    padding: 12px 15px;
+    padding: 10px 14px;
   }
   .project-acc-card.is-open .proj-preview-drawer {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin-top: 6px;
+    margin-bottom: 6px;
   }
   .project-acc-card.is-open .proj-info-panel {
-    gap: 6px;
+    gap: 5px;
   }
   .project-acc-card.is-open .proj-metric-box {
     padding: 4px 8px;
   }
   .project-acc-card.is-open .proj-info-note {
-    padding: 8px 11px;
+    padding: 7px 11px;
     font-size: 0.81rem;
-    line-height: 1.42;
+    line-height: 1.4;
   }
   .project-acc-card.is-open .proj-highlights {
-    padding: 8px 11px;
+    padding: 7px 11px;
     gap: 4px;
     font-size: 0.79rem;
-    line-height: 1.4;
+    line-height: 1.38;
   }
 }
 
