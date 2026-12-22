@@ -14,13 +14,11 @@ function applyProjectGridTracks(gridEl, count, openSlotIndex) {
   const w = window.innerWidth;
 
   if (w < 640) {
-    if (openSlotIndex >= 0 && openSlotIndex < count && count > 1) {
-      gridEl.style.gridTemplateColumns = "1fr";
-      gridEl.style.gridTemplateRows = "";
-    } else {
-      gridEl.style.gridTemplateColumns = count <= 2 ? "1fr" : "repeat(2, minmax(0, 1fr))";
-      gridEl.style.gridTemplateRows = "";
-    }
+    gridEl.style.gridTemplateColumns = "1fr";
+    gridEl.style.gridTemplateRows = "";
+    gridEl.querySelectorAll(".project-acc-card.is-same-row").forEach((card) => {
+      card.classList.remove("is-same-row");
+    });
     return;
   }
 
@@ -265,7 +263,7 @@ function buildEmptyProjectsCard({ eyebrow, title, text, showVibeButton = false }
 function renderExpandedCore(container) {
   destroyActive3DStage();
   const { coreProjects } = PORTFOLIO_DATA;
-  const categories = ["All", "MLOps / Infra", "Data Systems", "Platform"];
+  const categories = ["All", "AI / ML", "Data Systems", "MLOps / Infra", "Platform"];
   const filtered = activeCoreCategory === "All"
     ? coreProjects
     : coreProjects.filter(p => p.category === activeCoreCategory);

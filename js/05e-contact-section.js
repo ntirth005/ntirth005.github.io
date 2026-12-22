@@ -62,6 +62,7 @@ function renderExpandedContact(container) {
           <span class="inside-meta" style="color: var(--text-muted);">Replies within 24h</span>
         </div>
         <form onsubmit="handleContactSubmit(event)" onclick="event.stopPropagation()" class="flex-1 flex flex-col gap-3 min-h-0">
+          <input id="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
             <input id="contact-name" type="text" required placeholder="Your name"
               class="w-full px-4 py-2.5 rounded-xl text-[15px] outline-none"
@@ -75,7 +76,7 @@ function renderExpandedContact(container) {
             style="background: var(--bg-subtile); border: 1px solid var(--border-card-hover); color: var(--text-primary);"></textarea>
           <div class="flex items-center justify-between gap-2 pt-1 shrink-0">
             <div id="contact-feedback" class="hidden text-sm font-medium px-3 py-1.5 rounded-xl truncate"></div>
-            <button type="submit" class="ml-auto px-5 py-2.5 rounded-xl text-sm font-semibold shrink-0" style="background: var(--text-primary); color: var(--bg-canvas);">
+            <button id="contact-submit-btn" type="submit" class="ml-auto px-5 py-2.5 rounded-xl text-sm font-semibold shrink-0 transition-opacity disabled:opacity-60" style="background: var(--text-primary); color: var(--bg-canvas);">
               Send Message &rarr;
             </button>
           </div>
@@ -86,15 +87,58 @@ function renderExpandedContact(container) {
   attachInsideSpotlights(container);
 }
 
-function handleContactSubmit(e) {
+async function handleContactSubmit(e) {
   e.preventDefault();
   e.stopPropagation();
+
   const name = document.getElementById("contact-name").value.trim();
+  const senderEmail = document.getElementById("contact-email").value.trim();
+  const message = document.getElementById("contact-msg").value.trim();
+  const honey = (document.getElementById("contact-honey") || {}).value || "";
   const fb = document.getElementById("contact-feedback");
-  fb.classList.remove("hidden");
-  fb.style.background = "rgba(16, 185, 129, 0.14)";
-  fb.style.color = "#34d399";
-  fb.textContent = `Thanks, ${name}! Your message has been sent.`;
-  e.target.reset();
-  showToast("Message sent");
+  const btn = document.getElementById("contact-submit-btn");
+  const targetEmail = PORTFOLIO_DATA.profile.email;
+
+  if (honey) return;
+
+  btn.disabled = true;
+  btn.textContent = "Sending...";
+  fb.classList.add("hidden");
+
+  try {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        email: senderEmail,
+        message,
+        _subject: `Portfolio message from ${name}`,
+        _replyto: senderEmail
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || (data.success !== true && data.success !== "true")) {
+      throw new Error(data.message || "Delivery failed");
+    }
+
+    fb.classList.remove("hidden");
+    fb.style.background = "rgba(16, 185, 129, 0.14)";
+    fb.style.color = "#34d399";
+    fb.textContent = `Thanks, ${name}! Your message has been sent.`;
+    e.target.reset();
+    showToast("Message sent");
+  } catch (err) {
+    fb.classList.remove("hidden");
+    fb.style.background = "rgba(239, 68, 68, 0.14)";
+    fb.style.color = "#f87171";
+    fb.textContent = `Couldn't send right now — please email ${targetEmail} directly.`;
+    showToast("Failed to send message");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = "Send Message &rarr;";
+  }
 }

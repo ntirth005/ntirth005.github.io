@@ -118,7 +118,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "minirag",
-      category: "Data Systems",
+      category: "AI / ML",
       title: "Minirag",
       subtitle: "Structure-aware hybrid RAG with Jina reranking & citation audits.",
       metricBadge: "Hybrid RAG · Live",
@@ -140,7 +140,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "hindi-ner-llm",
-      category: "MLOps / Infra",
+      category: "AI / ML",
       title: "Hindi NER (<2B LoRA)",
       subtitle: "Strict JSON Hindi entity extraction with LoRA fine-tuned small LLMs.",
       metricBadge: "0.799 Strict F1",
@@ -225,7 +225,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "image-forgery-cnn",
-      category: "MLOps / Infra",
+      category: "AI / ML",
       title: "Image Forgery Detector",
       subtitle: "Resaved-image difference (NLSS) CNN classifier with PyQt5 GUI.",
       metricBadge: "Keras CNN · PyQt5",
@@ -246,7 +246,7 @@ const PORTFOLIO_DATA = {
     },
     {
       id: "medical-seg-study",
-      category: "MLOps / Infra",
+      category: "AI / ML",
       title: "Medical Segmentation Study",
       subtitle: "Empirical segmentation benchmarks across MRI, WBC, nuclei & retinal scans.",
       metricBadge: "4 Kaggle Studies",

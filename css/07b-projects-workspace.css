@@ -16,23 +16,33 @@
 .projects-scroll-area {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
-  padding-bottom: 0;
-  display: flex;
-  flex-direction: column;
+  overflow-y: auto;
+  padding-bottom: 14px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .projects-acc-grid {
-  flex: 1;
-  height: 100%;
-  min-height: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(6px, 1vw, 12px);
+  gap: clamp(8px, 1vw, 12px);
   align-items: stretch;
   transition:
     grid-template-columns 440ms cubic-bezier(0.22, 1, 0.36, 1),
     grid-template-rows 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 640px) {
+  .projects-scroll-area {
+    overflow: hidden;
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .projects-acc-grid {
+    flex: 1;
+    height: 100%;
+    min-height: 0;
+  }
 }
 
 .project-acc-card {
@@ -270,51 +280,23 @@
   flex-shrink: 0;
 }
 
-/* Laptop (>=1024px): CSS Grid locks full-height preview left + flexible info right */
+/* Mobile (<640px): Smooth vertical scroll, full-width cards */
 @media (max-width: 639px) {
-  .projects-acc-grid:not(.has-open) .project-acc-card {
-    padding: 10px 12px;
-    border-radius: 14px;
-  }
-  .projects-acc-grid:not(.has-open) .proj-card-sub {
-    display: none;
-  }
-  .projects-acc-grid:not(.has-open) .proj-stack-pill:nth-child(n+2) {
-    display: none;
-  }
-  .projects-acc-grid.has-open {
-    grid-auto-rows: max-content;
-    align-content: start;
-  }
-  .projects-acc-grid.has-open .project-acc-card.is-open {
-    grid-column: 1 / -1;
-    padding: 12px 14px;
-  }
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) {
-    padding: 7px 10px;
-    border-radius: 12px;
-    gap: 0;
-  }
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .bento-eyebrow,
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .metric-pill,
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .proj-card-sub,
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .proj-card-foot {
-    display: none;
-  }
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .inside-card-title {
-    font-size: 0.82rem;
-  }
-  .projects-acc-grid.has-open .project-acc-card:not(.is-open) .acc-chevron-pill {
-    width: 20px;
-    height: 20px;
+  .project-acc-card {
+    padding: 14px 16px;
+    gap: 10px;
   }
   .project-acc-card.is-open .proj-metrics-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 5px;
+    grid-template-columns: 1fr;
+    gap: 6px;
   }
   .project-acc-card.is-open .proj-metric-box {
-    padding: 4px 8px;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 9px;
   }
 }
 
@@ -519,17 +501,18 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  overflow: hidden;
-  padding-bottom: 0;
+  gap: 12px;
+  overflow-y: auto;
+  padding-bottom: 16px;
+  -webkit-overflow-scrolling: touch;
 }
 
 .vibe-left-col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  flex: 1;
+  gap: 10px;
   min-height: 0;
+  flex-shrink: 0;
 }
 
 .vibe-right-col {
@@ -539,7 +522,19 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px) {
+  .vibe-split-workspace {
+    gap: 8px;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+  .vibe-left-col {
+    flex: 1;
+    flex-shrink: 1;
+  }
+  .vibe-left-col .projects-scroll-area {
+    overflow: hidden;
+  }
   .vibe-right-col .vibe-pipeline-card {
     padding: 8px 10px;
     gap: 6px;
@@ -554,12 +549,6 @@
   }
   .vibe-right-col .vibe-pipeline-text {
     display: none;
-  }
-}
-
-@media (max-width: 639px) {
-  .vibe-right-col .vibe-pipeline-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
