@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The AI Engineering Protocol — Naumish</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, DM Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="stylesheet" href="css/01-design-tokens.css" />
+  <link rel="stylesheet" href="css/02-layout-and-bento-grid.css" />
+  <link rel="stylesheet" href="css/04-flip-morph-and-nav.css" />
+  <link rel="stylesheet" href="css/07-about-workspace.css" />
+  <link rel="stylesheet" href="css/10-resume-and-toast.css" />
+  <script>
+    (function () {
+      try {
+        var mode = null;
+        if (window.opener && !window.opener.closed) {
+          var cl = window.opener.document.documentElement.classList;
+          if (cl.contains("light")) mode = "light";
+          else if (cl.contains("dark")) mode = "dark";
+        }
+        if (!mode) mode = localStorage.getItem("portfolio-theme");
+        if (mode === "light") {
+          document.documentElement.classList.add("light");
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <main class="viewport-shell">
+    <div class="bezel-frame">
+      <div class="doc-stage">
+
+        <!-- TOP LINE: Docked Name/Identity (left) + Switcher & Back to Website (right) -->
+        <header class="doc-topbar">
+          <button type="button" class="doc-identity" onclick="backToWebsite()" title="Back to Website">
+            <div id="doc-avatar-slot" class="doc-avatar-box"></div>
+            <div class="doc-name-pill">
+              <div class="text-xs sm:text-sm font-semibold truncate">
+                <span id="doc-profile-fullname" class="hidden sm:inline">Hi, I'm Naumisharanya Tirth</span>
+                <span id="doc-profile-shortname" class="sm:hidden">Hi, I'm Naumish</span>
+              </div>
+              <div id="doc-profile-role" class="text-[11px] font-mono truncate" style="color: var(--text-secondary);">Systems &amp; ML Infra Engineer</div>
+            </div>
+          </button>
+
+          <nav class="doc-top-actions" aria-label="Document controls">
+            <div id="doc-switcher" class="hidden lg:flex items-center gap-1 p-1 rounded-2xl" style="background: var(--bg-card); border: 1px solid var(--border-card);"></div>
+
+            <button type="button" onclick="toggleTheme()" aria-label="Toggle dark and light mode" title="Toggle dark/light mode" class="doc-icon-btn hidden sm:inline-flex">
+              <span id="theme-knob-icon" class="flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+              </span>
+            </button>
+
+            <a id="doc-download-btn" href="ai-engineering-protocol.md" download="ai-engineering-protocol.md" class="doc-top-btn hidden md:inline-flex" title="Download raw Markdown file">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>
+              </svg>
+              <span>Download .md</span>
+            </a>
+
+            <a id="doc-repo-btn" href="https://github.com/ntirth005/skills" target="_blank" rel="noopener noreferrer" class="doc-top-btn hidden sm:inline-flex" title="Skills — github.com/ntirth005/skills">
+              <span class="doc-repo-label">Skills</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7V16"/>
+              </svg>
+            </a>
+
+            <button type="button" onclick="backToWebsite()" class="doc-back-btn">
+              <span aria-hidden="true">&larr;</span>
+              <span>Back to Website</span>
+            </button>
+          </nav>
+        </header>
+
+        <!-- DOCUMENT WORKSPACE: Outline Sidebar + Formatted Bento Sections -->
+        <div class="doc-workspace">
+          <!-- Mobile/Tablet document switcher & actions bar -->
+          <div class="inside-bento-card doc-mobile-bar">
+            <div id="doc-mobile-switcher" class="flex items-center gap-1 p-1 rounded-xl" style="background: var(--bg-subtile); border: 1px solid var(--border-card);"></div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleTheme()" aria-label="Toggle dark and light mode" title="Toggle dark/light mode" class="about-btn sm:hidden px-2.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2"/></svg>
+              </button>
+              <a id="doc-mobile-download-btn" href="ai-engineering-protocol.md" download="ai-engineering-protocol.md" class="about-btn">
+                <svg class="about-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+                <span>.md</span>
+              </a>
+              <a id="doc-mobile-repo-btn" href="https://github.com/ntirth005/skills" target="_blank" rel="noopener noreferrer" class="about-btn sm:hidden" title="Skills — github.com/ntirth005/skills">
+                <span class="doc-repo-label">Skills</span>
+                <svg class="about-btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Desktop Outline Rail -->
+          <aside class="inside-bento-card doc-sidebar" aria-label="Document sections">
+            <div class="doc-sidebar-head">
+              <span class="bento-eyebrow">OUTLINE</span>
+              <span id="doc-sec-count" class="inside-meta" style="color: var(--text-muted);">—</span>
+            </div>
+            <div id="doc-toc-list" class="doc-toc-list"></div>
+            <div class="doc-sidebar-foot">
+              <button type="button" onclick="copyCurrentDocMarkdown()" class="about-btn justify-center">
+                <span id="doc-copy-label">Copy .md</span>
+              </button>
+              <button type="button" onclick="backToWebsite()" class="about-btn justify-center">
+                <span>&larr; Website</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- Formatted Document Content -->
+          <div id="doc-reader-scroll" class="doc-reader-scroll"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast-pill" class="toast-pill">Copied to clipboard</div>
+
+  <script src="js/01-portfolio-data.js"></script>
+  <script src="js/03-icons-and-mockups.js"></script>
+  <script src="js/05-expanded-shared-helpers.js"></script>
+  <script src="js/05a-about-section.js"></script>
+  <script src="js/07-theme-and-clipboard.js"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", initDocReaderPage);
+  </script>
+</body>
+</html>
