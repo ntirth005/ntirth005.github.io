@@ -558,19 +558,27 @@
     overflow: hidden;
   }
   .vibe-right-col .vibe-pipeline-card {
-    padding: 8px 10px;
-    gap: 6px;
+    padding: 8px 12px;
+    gap: 5px;
   }
   .vibe-right-col .vibe-pipeline-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 5px;
+    gap: 4px 10px;
   }
-  .vibe-right-col .vibe-pipeline-item {
-    padding: 5px 7px;
+  .vibe-right-col .vibe-pipe-step {
+    align-items: center;
+    gap: 6px;
   }
-  .vibe-right-col .vibe-pipeline-text {
+  .vibe-right-col .vibe-pipe-desc {
     display: none;
+  }
+  .vibe-right-col .vibe-pipeline-foot {
+    padding-top: 6px;
+  }
+  .vibe-right-col .vibe-pipeline-foot .about-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
   }
 }
 

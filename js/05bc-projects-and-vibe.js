@@ -24,7 +24,7 @@ function applyProjectGridTracks(gridEl, count, openSlotIndex) {
 
   const { cols, rows } = w < 1024
     ? (() => {
-        const c = count <= 2 ? count : (count >= 7 && w >= 820 ? 3 : 2);
+        const c = count <= 2 ? count : (w >= 760 && count >= 5 ? 3 : 2);
         return { cols: c, rows: Math.max(1, Math.ceil(count / c)) };
       })()
     : getProjectGridShape(count);
