@@ -49,7 +49,9 @@ function renderOverview() {
 
   const vibePillEl = document.getElementById("vibe-count-pill");
   if (vibePillEl) {
-    vibePillEl.textContent = vibeProjects.length ? `${vibeProjects.length} builds` : "Protocol + Lab";
+    vibePillEl.textContent = vibeProjects.length
+      ? `${vibeProjects.length} ${vibeProjects.length === 1 ? "build" : "builds"}`
+      : "Protocol + Lab";
   }
 
   const stackEl = document.getElementById("stack-squircles");

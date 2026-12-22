@@ -30,7 +30,7 @@ function applyProjectGridTracks(gridEl, count, openSlotIndex) {
     }
     if (rows > 1) {
       for (let r = 0; r < rows; r++) {
-        rowWeights[r] = r === activeRow ? "minmax(0, 2.25fr)" : "minmax(116px, 0.75fr)";
+        rowWeights[r] = r === activeRow ? "minmax(0, 2.35fr)" : "minmax(112px, 0.7fr)";
       }
     }
   }
@@ -182,17 +182,18 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
           </div>
         </div>` : ""}
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 shrink-0" style="border-top: 1px solid var(--border-card);">
-        <div class="flex flex-wrap gap-1.5">
-          ${(item.stack || []).slice(0, 3).map(s => `<span class="px-2 py-0.5 rounded-md inside-meta" style="background: var(--bg-subtile); color: var(--text-secondary); border: 1px solid var(--border-card);">${s}</span>`).join("")}
+      <div class="proj-card-foot">
+        <div class="proj-stack-pills">
+          ${(item.stack || []).slice(0, 3).map(s => `<span class="proj-stack-pill px-2 py-0.5 rounded-md inside-meta" style="background: var(--bg-subtile); color: var(--text-secondary); border: 1px solid var(--border-card);">${s}</span>`).join("")}
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
+        <div class="proj-card-actions">
           ${item.liveUrl ? `
             <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
-              class="px-3 py-1 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90" style="background: var(--text-primary); color: var(--bg-canvas);">Explore &nearr;</a>` : ""}
+              class="px-3 py-1 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap" style="background: var(--text-primary); color: var(--bg-canvas);">Explore &nearr;</a>` : ""}
           ${item.repoUrl ? `
             <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
-              class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors hover:opacity-90" style="background: var(--bg-subtile); color: var(--text-primary); border: 1px solid var(--border-card-hover);">Repo</a>` : ""}
+              class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors hover:opacity-90 whitespace-nowrap" style="background: var(--bg-subtile); color: var(--text-primary); border: 1px solid var(--border-card-hover);">Repo</a>` : (item.isPrivate ? `
+            <span class="px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap" style="background: var(--bg-dock); color: var(--text-muted); border: 1px solid var(--border-card);">Private</span>` : "")}
         </div>
       </div>
     </article>`;
@@ -334,10 +335,12 @@ function renderExpandedVibe(container) {
       <path d="M14 17.5h7M17.5 14v7"/>
     </svg>`;
 
-  const countLabel = vibeProjects.length ? `${vibeProjects.length} builds` : "Builds pending";
+  const countLabel = vibeProjects.length
+    ? `${vibeProjects.length} ${vibeProjects.length === 1 ? "build" : "builds"}`
+    : "Builds pending";
   const hasAnyPreview = vibeProjects.some(hasProjectPreview);
   const clickHint = vibeProjects.length
-    ? (hasAnyPreview ? "Click a build to preview" : `${vibeProjects.length} builds`)
+    ? (hasAnyPreview ? "Click a build to preview" : `${vibeProjects.length} ${vibeProjects.length === 1 ? "build" : "builds"}`)
     : "Real builds coming next";
 
   container.innerHTML = `
