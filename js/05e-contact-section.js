@@ -62,16 +62,16 @@ function renderExpandedContact(container) {
           <span class="inside-meta" style="color: var(--text-muted);">Replies within 24h</span>
         </div>
         <form onsubmit="handleContactSubmit(event)" onclick="event.stopPropagation()" class="flex-1 flex flex-col gap-3 min-h-0">
-          <input id="contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" />
+          <input id="contact-honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" />
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 shrink-0">
-            <input id="contact-name" type="text" required placeholder="Your name"
+            <input id="contact-name" name="name" type="text" required placeholder="Your name"
               class="w-full px-4 py-2.5 rounded-xl text-[15px] outline-none"
               style="background: var(--bg-subtile); border: 1px solid var(--border-card-hover); color: var(--text-primary);" />
-            <input id="contact-email" type="email" required placeholder="Your email"
+            <input id="contact-email" name="email" type="email" required placeholder="Your email"
               class="w-full px-4 py-2.5 rounded-xl text-[15px] outline-none"
               style="background: var(--bg-subtile); border: 1px solid var(--border-card-hover); color: var(--text-primary);" />
           </div>
-          <textarea id="contact-msg" required placeholder="Tell me about the system, pipeline, or idea..."
+          <textarea id="contact-msg" name="message" required placeholder="Tell me about the system, pipeline, or idea..."
             class="w-full flex-1 min-h-[84px] px-4 py-3 rounded-xl text-[15px] outline-none resize-none"
             style="background: var(--bg-subtile); border: 1px solid var(--border-card-hover); color: var(--text-primary);"></textarea>
           <div class="flex items-center justify-between gap-2 pt-1 shrink-0">
@@ -94,12 +94,13 @@ async function handleContactSubmit(e) {
   const name = document.getElementById("contact-name").value.trim();
   const senderEmail = document.getElementById("contact-email").value.trim();
   const message = document.getElementById("contact-msg").value.trim();
-  const honey = (document.getElementById("contact-honey") || {}).value || "";
+  const honeyEl = document.getElementById("contact-honey");
   const fb = document.getElementById("contact-feedback");
   const btn = document.getElementById("contact-submit-btn");
   const targetEmail = PORTFOLIO_DATA.profile.email;
+  const accessKey = PORTFOLIO_DATA.profile.web3formsKey;
 
-  if (honey) return;
+  if (honeyEl && honeyEl.checked) return;
 
   btn.disabled = true;
   btn.textContent = "Sending...";
@@ -109,23 +110,18 @@ async function handleContactSubmit(e) {
   const timer = setTimeout(() => controller.abort(), 12000);
 
   try {
-    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+    const formData = new FormData(e.target);
+    formData.append("access_key", accessKey);
+    formData.append("subject", `Portfolio message from ${name}`);
+    formData.append("from_name", name);
+
+    const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       signal: controller.signal,
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify({
-        name,
-        email: senderEmail,
-        message,
-        _subject: `Portfolio message from ${name}`,
-        _replyto: senderEmail
-      })
+      body: formData
     });
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || (data.success !== true && data.success !== "true")) {
+    if (!res.ok || !data.success) {
       throw new Error(data.message || "Delivery failed");
     }
 
@@ -140,7 +136,7 @@ async function handleContactSubmit(e) {
     fb.classList.remove("hidden");
     fb.style.background = "rgba(239, 68, 68, 0.14)";
     fb.style.color = "#f87171";
-    fb.innerHTML = `Relay timed out or blocked — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
+    fb.innerHTML = `Couldn't send — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
     showToast("Couldn't reach mail relay");
   } finally {
     clearTimeout(timer);
