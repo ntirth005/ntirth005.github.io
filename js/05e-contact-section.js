@@ -105,9 +105,13 @@ async function handleContactSubmit(e) {
   btn.textContent = "Sending...";
   fb.classList.add("hidden");
 
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
       method: "POST",
+      signal: controller.signal,
       headers: {
         "Content-Type": "application/json",
         "Accept": "application/json"
@@ -132,12 +136,14 @@ async function handleContactSubmit(e) {
     e.target.reset();
     showToast("Message sent");
   } catch (err) {
+    const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${senderEmail})\n\n${message}`)}`;
     fb.classList.remove("hidden");
     fb.style.background = "rgba(239, 68, 68, 0.14)";
     fb.style.color = "#f87171";
-    fb.textContent = `Couldn't send right now — please email ${targetEmail} directly.`;
-    showToast("Failed to send message");
+    fb.innerHTML = `Relay timed out or blocked — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
+    showToast("Couldn't reach mail relay");
   } finally {
+    clearTimeout(timer);
     btn.disabled = false;
     btn.innerHTML = "Send Message &rarr;";
   }
