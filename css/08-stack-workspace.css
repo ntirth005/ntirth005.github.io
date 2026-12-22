@@ -1,0 +1,188 @@
+/* =====================================================================
+   8. STATIC 6-SECTION TACTILE BENTO GRID FOR EXPANDED STACK VIEW
+   ===================================================================== */
+.stack-bento-workspace {
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.stack-bento-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .stack-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .stack-bento-workspace {
+    overflow: hidden;
+  }
+  .stack-bento-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+  }
+}
+
+.stack-category-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+  min-height: 0;
+}
+
+.stack-category-card > * {
+  position: relative;
+  z-index: 4;
+}
+
+.stack-category-title {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: clamp(1.04rem, 1.16vw, 1.18rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Nested 6-column x 2-row Tactile Bento Grid filling 100% of each category card */
+.stack-tech-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.stack-tech-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  text-align: center;
+  background-color: var(--bg-subtile);
+  border: 1px solid var(--border-card-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.stack-tech-card.span-2 { grid-column: span 2; }
+.stack-tech-card.span-3 { grid-column: span 3; }
+.stack-tech-card.span-6 { grid-column: span 6; }
+
+.stack-tech-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--text-muted);
+  background-color: var(--bg-card-hover);
+}
+
+.stack-tech-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card-hover);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.stack-tech-icon svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.stack-tech-name {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: clamp(0.86rem, 0.94vw, 0.96rem);
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--text-primary);
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1023px) {
+  .stack-bento-workspace {
+    padding-bottom: 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .stack-bento-grid {
+    flex: none;
+  }
+  .stack-category-card {
+    height: auto;
+  }
+  .stack-tech-list {
+    grid-auto-rows: minmax(90px, auto);
+  }
+}
+
+/* Mobile Stack override placed AFTER base .span-* rules so 2-column grid wins */
+@media (max-width: 639px) {
+  .stack-category-card {
+    padding: 14px;
+  }
+  .stack-tech-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .stack-tech-card {
+    padding: 10px 8px;
+    gap: 6px;
+    height: auto;
+    min-height: 76px;
+    border-radius: 13px;
+  }
+  .stack-tech-card.span-2,
+  .stack-tech-card.span-3 {
+    grid-column: span 1;
+  }
+  .stack-tech-card.span-6,
+  .stack-tech-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .stack-tech-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .stack-tech-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+  .stack-tech-name {
+    font-size: 0.82rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+}
