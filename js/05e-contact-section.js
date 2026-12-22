@@ -132,11 +132,13 @@ async function handleContactSubmit(e) {
     e.target.reset();
     showToast("Message sent");
   } catch (err) {
-    const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(`Portfolio message from ${name}`)}&body=${encodeURIComponent(`From: ${name} (${senderEmail})\n\n${message}`)}`;
+    const mailBody = `Hi Naumish,\n\n${message}\n\n---\nSender: ${name} (${senderEmail})\nSent via ntirth005.github.io`;
+    const mailtoHref = `mailto:${targetEmail}?subject=${encodeURIComponent(`Portfolio Inquiry from ${name}`)}&body=${encodeURIComponent(mailBody)}`;
+    const reason = err && err.message ? ` (${err.message})` : "";
     fb.classList.remove("hidden");
     fb.style.background = "rgba(239, 68, 68, 0.14)";
     fb.style.color = "#f87171";
-    fb.innerHTML = `Couldn't send — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
+    fb.innerHTML = `Couldn't send${reason} — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
     showToast("Couldn't reach mail relay");
   } finally {
     clearTimeout(timer);
