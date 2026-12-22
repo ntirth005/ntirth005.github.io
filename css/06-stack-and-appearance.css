@@ -1,0 +1,74 @@
+/* =====================================================================
+   6. STACK 3D SQUIRCLE BADGES & ILLUMINATED APPEARANCE SWITCH
+   ===================================================================== */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 44px));
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+.stack-squircle {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtile);
+  border: 1px solid var(--border-card-hover);
+  box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+.stack-squircle svg {
+  width: 54%;
+  height: 54%;
+}
+.tile-stack:hover:not(.is-expanded) .stack-squircle:nth-child(odd) {
+  transform: translateY(-4px) translateZ(18px);
+}
+.tile-stack:hover:not(.is-expanded) .stack-squircle:nth-child(even) {
+  transform: translateY(-7px) translateZ(26px);
+}
+
+.theme-pill {
+  position: relative;
+  width: 72px;
+  height: 38px;
+  border-radius: 9999px;
+  background: var(--bg-dock);
+  border: 1px solid var(--border-card-hover);
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+.theme-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: translateX(0);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, color 0.25s ease;
+}
+html.light .theme-knob {
+  transform: translateX(34px);
+  background: #101014;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(15, 23, 42, 0.22);
+}
+
+/* Layered 3D parallax inside visual project cards */
+.visual-3d-layer {
+  transform: translateZ(0);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bento-tile.expandable:hover:not(.is-expanded) .visual-3d-layer {
+  transform: translateZ(24px) scale(1.04);
+}
