@@ -11,12 +11,26 @@ function getProjectGridShape(count) {
 
 function applyProjectGridTracks(gridEl, count, openSlotIndex) {
   if (!gridEl) return;
-  if (window.innerWidth < 1024) {
-    gridEl.style.gridTemplateColumns = "";
-    gridEl.style.gridTemplateRows = "";
+  const w = window.innerWidth;
+
+  if (w < 640) {
+    if (openSlotIndex >= 0 && openSlotIndex < count && count > 1) {
+      gridEl.style.gridTemplateColumns = "1fr";
+      gridEl.style.gridTemplateRows = "";
+    } else {
+      gridEl.style.gridTemplateColumns = count <= 2 ? "1fr" : "repeat(2, minmax(0, 1fr))";
+      gridEl.style.gridTemplateRows = "";
+    }
     return;
   }
-  const { cols, rows } = getProjectGridShape(count);
+
+  const { cols, rows } = w < 1024
+    ? (() => {
+        const c = count <= 2 ? count : (count >= 7 && w >= 820 ? 3 : 2);
+        return { cols: c, rows: Math.max(1, Math.ceil(count / c)) };
+      })()
+    : getProjectGridShape(count);
+
   const colWeights = Array.from({ length: cols }, () => "1fr");
   const rowWeights = Array.from({ length: rows }, () => "1fr");
 
@@ -25,14 +39,27 @@ function applyProjectGridTracks(gridEl, count, openSlotIndex) {
     const activeRow = Math.floor(openSlotIndex / cols);
     if (cols > 1) {
       for (let c = 0; c < cols; c++) {
-        colWeights[c] = c === activeCol ? "1.65fr" : "0.75fr";
+        colWeights[c] = c === activeCol ? "1.85fr" : "0.65fr";
       }
     }
     if (rows > 1) {
+      const inactiveMin = rows >= 3 ? "92px" : "100px";
+      const activeFr = rows >= 3 ? "2.35fr" : "2.15fr";
+      const inactiveFr = rows >= 3 ? "0.7fr" : "0.75fr";
       for (let r = 0; r < rows; r++) {
-        rowWeights[r] = r === activeRow ? "minmax(0, 2.35fr)" : "minmax(112px, 0.7fr)";
+        rowWeights[r] = r === activeRow ? `minmax(0, ${activeFr})` : `minmax(${inactiveMin}, ${inactiveFr})`;
       }
     }
+
+    const cards = gridEl.querySelectorAll(".project-acc-card");
+    cards.forEach((card) => {
+      const idx = Number(card.getAttribute("data-slot-idx"));
+      card.classList.toggle("is-same-row", Math.floor(idx / cols) === activeRow && idx !== openSlotIndex);
+    });
+  } else {
+    gridEl.querySelectorAll(".project-acc-card.is-same-row").forEach((card) => {
+      card.classList.remove("is-same-row");
+    });
   }
 
   gridEl.style.gridTemplateColumns = colWeights.join(" ");
@@ -145,8 +172,8 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
     <article ${dataAttr} data-slot-idx="${slotIdx}" ${clickAttr}
       class="project-acc-card ${canExpand ? (isOpen ? "is-open" : "") : "no-preview"}">
       <div class="space-y-1.5 shrink-0">
-        <div class="flex items-center justify-between gap-2">
-          <span class="inside-meta uppercase truncate" style="color: var(--text-muted);">${metaLabel}</span>
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="inside-meta uppercase" style="color: var(--text-muted);">${metaLabel}</span>
           <div class="flex items-center gap-2 shrink-0">
             ${badgeText ? badgeHTML : ""}
             ${canExpand ? `
@@ -155,7 +182,7 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
               </span>` : ""}
           </div>
         </div>
-        <h3 class="inside-card-title leading-snug truncate">${item.title}</h3>
+        <h3 class="inside-card-title leading-snug">${item.title}</h3>
         <p class="proj-card-sub inside-card-body">${summaryText}</p>
       </div>
 
@@ -170,14 +197,23 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
               <div class="proj-info-panel">
                 ${item.metrics && item.metrics.length ? `
                   <div class="proj-metrics-list">
-                    ${item.metrics.slice(0, 3).map(m => `
+                    ${item.metrics.slice(0, 4).map(m => `
                       <div class="proj-metric-box">
-                        <div class="text-[10px] font-mono uppercase truncate" style="color: var(--text-muted);">${m.label}</div>
-                        <div class="text-xs font-semibold font-mono truncate">${m.value}</div>
+                        <div class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">${m.label}</div>
+                        <div class="text-xs font-semibold font-mono">${m.value}</div>
                       </div>
                     `).join("")}
                   </div>` : ""}
                 ${item.previewNote ? `<div class="proj-info-note">${item.previewNote}</div>` : ""}
+                ${item.highlights && item.highlights.length ? `
+                  <ul class="proj-highlights">
+                    ${item.highlights.map(h => `
+                      <li class="proj-highlight-item">
+                        <span class="proj-highlight-bullet" aria-hidden="true">&bull;</span>
+                        <span><strong>${h.label}:</strong> ${h.text}</span>
+                      </li>
+                    `).join("")}
+                  </ul>` : ""}
               </div>` : ""}
           </div>
         </div>` : ""}
@@ -189,7 +225,7 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
         <div class="proj-card-actions">
           ${item.liveUrl ? `
             <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
-              class="px-3 py-1 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap" style="background: var(--text-primary); color: var(--bg-canvas);">Explore &nearr;</a>` : ""}
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-opacity hover:opacity-90 whitespace-nowrap" style="background: var(--text-primary); color: var(--bg-canvas);"><span class="proj-live-dot" aria-hidden="true"></span>Explore &nearr;</a>` : ""}
           ${item.repoUrl ? `
             <a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
               class="px-2.5 py-1 rounded-lg text-xs font-medium transition-colors hover:opacity-90 whitespace-nowrap" style="background: var(--bg-subtile); color: var(--text-primary); border: 1px solid var(--border-card-hover);">Repo</a>` : (item.isPrivate ? `
