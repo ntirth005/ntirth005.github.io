@@ -147,30 +147,225 @@ function getTechIconSVG(name) {
     "Kaggle": `<svg viewBox="0 0 24 24" fill="none">
       <path d="M7.5 4.5V19.5" stroke="#20BEFF" stroke-width="2.4" stroke-linecap="round"/>
       <path d="M16.5 9L10.2 14.5M12.2 12.8L17 19.5" stroke="#20BEFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "Rust": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="7.8" stroke="#FB923C" stroke-width="1.8" stroke-dasharray="2.5 1.8"/>
+      <circle cx="12" cy="12" r="4.8" fill="#FB923C" fill-opacity="0.16" stroke="#F97316" stroke-width="1.5"/>
+      <text x="12" y="14.5" text-anchor="middle" fill="#FDBA74" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700">R</text>
+    </svg>`,
+    "TypeScript": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="#3178C6" fill-opacity="0.22" stroke="#3B82F6" stroke-width="1.6"/>
+      <text x="12" y="15.2" text-anchor="middle" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="8.2" font-weight="700">TS</text>
+    </svg>`,
+    "Kotlin": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M4.5 4.5H19.5L12 12L19.5 19.5H4.5V4.5Z" fill="#A855F7" fill-opacity="0.22" stroke="#C084FC" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>`,
+    "Hugging Face": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8.2" fill="#FACC15" fill-opacity="0.22" stroke="#FACC15" stroke-width="1.7"/>
+      <circle cx="9.3" cy="10.2" r="1.15" fill="#FACC15"/>
+      <circle cx="14.7" cy="10.2" r="1.15" fill="#FACC15"/>
+      <path d="M8.8 13.6C9.6 15.1 10.8 15.8 12 15.8C13.2 15.8 14.4 15.1 15.2 13.6" stroke="#FACC15" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`,
+    "Hybrid RAG": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="4" width="10.5" height="14" rx="2" fill="#34D399" fill-opacity="0.15" stroke="#34D399" stroke-width="1.6"/>
+      <path d="M7 8.5H11.5M7 11.5H10.5" stroke="#34D399" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="15.5" cy="14.5" r="3.6" fill="#0F172A" fill-opacity="0.55" stroke="#38BDF8" stroke-width="1.7"/>
+      <path d="M18.2 17.2L20.5 19.5" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>`,
+    "Kafka": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="9" cy="12" r="2.6" fill="#A78BFA" fill-opacity="0.25" stroke="#A78BFA" stroke-width="1.6"/>
+      <circle cx="16.5" cy="6.5" r="2" stroke="#C4B5FD" stroke-width="1.6"/>
+      <circle cx="16.5" cy="17.5" r="2" stroke="#C4B5FD" stroke-width="1.6"/>
+      <path d="M11.2 10.5L14.8 7.8M11.2 13.5L14.8 16.2" stroke="#A78BFA" stroke-width="1.5"/>
+    </svg>`,
+    "PySpark": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3.5L14.6 9.2L20.5 10L16 14.1L17.2 20L12 17L6.8 20L8 14.1L3.5 10L9.4 9.2L12 3.5Z" fill="#FB923C" fill-opacity="0.2" stroke="#FB923C" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>`,
+    "ClickHouse": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="4.5" y="5" width="2.5" height="14" rx="0.8" fill="#FACC15"/>
+      <rect x="9" y="5" width="2.5" height="14" rx="0.8" fill="#FACC15"/>
+      <rect x="13.5" y="5" width="2.5" height="14" rx="0.8" fill="#FACC15"/>
+      <rect x="18" y="9" width="2.5" height="6" rx="0.8" fill="#38BDF8"/>
+    </svg>`,
+    "Iceberg": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3.5L19.5 12L12 20.5L4.5 12L12 3.5Z" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M5 12H19" stroke="#7DD3FC" stroke-width="1.4"/>
+    </svg>`,
+    "Airflow": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 4C14.5 4 16 6.5 12 12C8 6.5 9.5 4 12 4Z" fill="#38BDF8" fill-opacity="0.3" stroke="#38BDF8" stroke-width="1.4"/>
+      <path d="M20 12C20 14.5 17.5 16 12 12C17.5 8 20 9.5 20 12Z" fill="#34D399" fill-opacity="0.3" stroke="#34D399" stroke-width="1.4"/>
+      <path d="M12 20C9.5 20 8 17.5 12 12C16 17.5 14.5 20 12 20Z" fill="#0EA5E9" fill-opacity="0.3" stroke="#0EA5E9" stroke-width="1.4"/>
+      <path d="M4 12C4 9.5 6.5 8 12 12C6.5 16 4 14.5 4 12Z" fill="#10B981" fill-opacity="0.3" stroke="#10B981" stroke-width="1.4"/>
+    </svg>`,
+    "LightGBM": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 4L18.5 10L12 20L5.5 10L12 4Z" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 4V20" stroke="#6EE7B7" stroke-width="1.3"/>
+    </svg>`,
+    "Qdrant": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3.5L19.5 7.8V16.2L12 20.5L4.5 16.2V7.8L12 3.5Z" fill="#F43F5E" fill-opacity="0.2" stroke="#FB7185" stroke-width="1.6"/>
+      <circle cx="12" cy="12" r="2.6" fill="#FB7185"/>
+    </svg>`,
+    "Prisma": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M11.5 3.5L19 17.5L10.5 20.5L5 15.5L11.5 3.5Z" fill="#60A5FA" fill-opacity="0.2" stroke="#93C5FD" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M11.5 3.5L10.5 20.5" stroke="#60A5FA" stroke-width="1.3"/>
+    </svg>`,
+    "Next.js": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M9 16V8L16.5 17.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 8V12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>`,
+    "React": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="1.8" fill="#38BDF8"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.5" stroke="#38BDF8" stroke-width="1.3"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" stroke="#38BDF8" stroke-width="1.3"/>
+      <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" stroke="#38BDF8" stroke-width="1.3"/>
+    </svg>`,
+    "Flask": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M9 4.5H15M10.5 4.5V9.5L5.5 17.5C5 18.4 5.6 19.5 6.6 19.5H17.4C18.4 19.5 19 18.4 18.5 17.5L13.5 9.5V4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "MLflow": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="14 6"/>
+      <path d="M9 12L11.5 9.5L15 13L12.5 15.5" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "DVC": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="7" cy="12" r="2.2" fill="#A78BFA"/>
+      <circle cx="17" cy="7" r="2.2" fill="#F472B6"/>
+      <circle cx="17" cy="17" r="2.2" fill="#38BDF8"/>
+      <path d="M9 11L15 8M9 13L15 16" stroke="#C4B5FD" stroke-width="1.6"/>
+    </svg>`,
+    "GitHub Actions": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="7.5" cy="7.5" r="2.5" fill="#F472B6" fill-opacity="0.24" stroke="#F472B6" stroke-width="1.6"/>
+      <circle cx="16.5" cy="16.5" r="2.5" fill="#38BDF8" fill-opacity="0.24" stroke="#38BDF8" stroke-width="1.6"/>
+      <path d="M10 7.5H14.5C15.6 7.5 16.5 8.4 16.5 9.5V14" stroke="#F472B6" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M7.5 10V14.5C7.5 15.6 8.4 16.5 9.5 16.5H14" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>`,
+    "Jina AI": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="7" r="2.3" fill="#2DD4BF"/>
+      <path d="M12 10.5V16.5C12 18.4 10.4 20 8.5 20C7.2 20 6 19.2 5.5 18" stroke="#14B8A6" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="13" r="2" fill="#38BDF8"/>
+    </svg>`,
+    "Gemini": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3C12.8 8.2 15.8 11.2 21 12C15.8 12.8 12.8 15.8 12 21C11.2 15.8 8.2 12.8 3 12C8.2 11.2 11.2 8.2 12 3Z" fill="#38BDF8" fill-opacity="0.25" stroke="#60A5FA" stroke-width="1.6" stroke-linejoin="round"/>
+    </svg>`,
+    "Keras": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="4" width="16" height="16" rx="3" fill="#EF4444" fill-opacity="0.22" stroke="#F87171" stroke-width="1.6"/>
+      <path d="M9 8V16M15.5 8L10 12L15.5 16" stroke="#FCA5A5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "Claude Code": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="#FB923C" fill-opacity="0.16" stroke="#FB923C" stroke-width="1.6"/>
+      <path d="M7.5 10L10.5 12.5L7.5 15M12.5 15H16.5" stroke="#FDBA74" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "Codex": `<svg viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="8" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1.6"/>
+      <path d="M9.5 9.5L7 12L9.5 14.5M14.5 9.5L17 12L14.5 14.5M13 8.5L11 15.5" stroke="#6EE7B7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "Antigravity": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M12 3.5L19 19.5H15.2L12 12L8.8 19.5H5L12 3.5Z" fill="#2DD4BF" fill-opacity="0.22" stroke="#2DD4BF" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M9 15.5H15" stroke="#5EEAD4" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`,
+    "Antigravity CLI": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="#2DD4BF" fill-opacity="0.16" stroke="#2DD4BF" stroke-width="1.6"/>
+      <path d="M7 10L10 12.5L7 15M12 15H16.5" stroke="#5EEAD4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`,
+    "OpenCode": `<svg viewBox="0 0 24 24" fill="none">
+      <rect x="4.5" y="4.5" width="15" height="15" rx="3.5" fill="#60A5FA" fill-opacity="0.16" stroke="#60A5FA" stroke-width="1.6"/>
+      <circle cx="12" cy="12" r="3.5" stroke="#93C5FD" stroke-width="1.6"/>
+    </svg>`,
+    "Zed": `<svg viewBox="0 0 24 24" fill="none">
+      <path d="M6 6.5H18L6 17.5H18" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>`
   };
 
   return icons[name] || `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" stroke="currentColor" stroke-width="1.8"/></svg>`;
 }
 
-function getStackBentoSpans(items) {
-  const n = items.length;
-  if (n === 4 && items[3].length > 18) {
-    return ["span-2", "span-2", "span-2", "span-6"];
+function getSkillProjectMatches(skillName) {
+  const key = skillName.toLowerCase();
+  const codingAgents = ["claude code", "codex", "antigravity", "antigravity cli", "opencode", "zed"];
+  if (codingAgents.includes(key)) {
+    return [
+      { id: "vibe-all", title: "Vibe Coded Builds", section: "vibe", isSection: true },
+      { id: "about-protocol", title: "AI Engineering Protocol", section: "about", isSection: true }
+    ];
   }
-  if (n === 4) {
-    return ["span-3", "span-3", "span-3", "span-3"];
+  const aliases = {
+    "pytorch": ["lora", "qwen3", "hindi ner"],
+    "hugging face": ["qwen3", "gemma", "smollm2", "lora"],
+    "hybrid rag": ["minirag", "rag", "bm25"],
+    "jina ai": ["jina", "minirag"],
+    "gemini": ["gemini", "agent.location"],
+    "keras": ["keras", "forgery"],
+    "iceberg": ["iceberg", "geosurge"],
+    "lightgbm": ["lightgbm", "geosurge"],
+    "airflow": ["airflow", "geosurge"],
+    "react": ["react", "agent.memory", "agent.location"],
+    "sqlite": ["sqlite", "aerogrid", "locationd"],
+    "github actions": ["github actions", "ci/cd", "aws ecr"]
+  };
+  const needles = aliases[key] || [key];
+  const matches = [];
+
+  (PORTFOLIO_DATA.coreProjects || []).forEach(p => {
+    const blob = [p.title, p.subtitle, p.previewNote, ...(p.stack || []), ...(p.metrics || []).map(m => `${m.label} ${m.value}`), ...(p.highlights || []).map(h => h.text)].join(" ").toLowerCase();
+    if (needles.some(n => blob.includes(n))) matches.push({ id: p.id, title: p.title, section: "core" });
+  });
+  (PORTFOLIO_DATA.vibeProjects || []).forEach(p => {
+    const blob = [p.title, p.description, p.previewNote, ...(p.stack || []), ...(p.metrics || []).map(m => `${m.label} ${m.value}`), ...(p.highlights || []).map(h => h.text)].join(" ").toLowerCase();
+    if (needles.some(n => blob.includes(n))) matches.push({ id: p.id, title: p.title, section: "vibe" });
+  });
+  return matches;
+}
+
+function openProjectFromStack(section, id, isSection = false) {
+  if (!isSection) {
+    if (section === "core") {
+      activeCoreCategory = "All";
+      openCoreId = id;
+    } else if (section === "vibe") {
+      openVibeId = id;
+    }
   }
-  if (n === 5) {
-    const firstThreeCompact = items.slice(0, 3).every(item => item.length <= 8);
-    return firstThreeCompact
-      ? ["span-2", "span-2", "span-2", "span-3", "span-3"]
-      : ["span-3", "span-3", "span-2", "span-2", "span-2"];
+  switchExpandedSection(section);
+}
+
+function selectStackSkill(skillName, accent = "#34d399") {
+  const dock = document.getElementById("stack-usage-dock");
+  document.querySelectorAll(".stack-tech-card.is-selected").forEach(el => el.classList.remove("is-selected"));
+  const active = document.querySelector(`.stack-tech-card[data-skill="${CSS.escape(skillName)}"]`);
+  if (active) active.classList.add("is-selected");
+  if (!dock) return;
+
+  dock.style.setProperty("--dock-accent", accent);
+  dock.classList.add("is-active");
+
+  const matches = getSkillProjectMatches(skillName);
+  if (!matches.length) {
+    dock.innerHTML = `
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="stack-dock-icon" aria-hidden="true">${getTechIconSVG(skillName)}</span>
+        <span class="text-xs sm:text-sm font-semibold truncate" style="color: var(--text-primary);">${skillName}</span>
+        <span class="inside-meta truncate" style="color: var(--text-secondary);">&mdash; Core engineering toolkit</span>
+      </div>`;
+    return;
   }
-  if (n === 3) {
-    return ["span-3", "span-3", "span-6"];
-  }
-  return items.map(item => (item.length > 18 ? "span-6" : "span-3"));
+
+  const chips = matches.slice(0, 5).map(m => `
+    <button type="button" onclick="event.stopPropagation(); openProjectFromStack('${m.section}', '${m.id}', ${Boolean(m.isSection)})"
+      class="stack-dock-chip">
+      <span>${m.title}</span>
+      <span aria-hidden="true">&nearr;</span>
+    </button>
+  `).join("");
+
+  dock.innerHTML = `
+    <div class="flex items-center gap-2.5 min-w-0 shrink-0">
+      <span class="stack-dock-icon" aria-hidden="true">${getTechIconSVG(skillName)}</span>
+      <span class="text-xs sm:text-sm font-semibold" style="color: var(--text-primary);">${skillName}</span>
+      <span class="inside-meta" style="color: var(--text-muted);">Used in</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+      ${chips}
+    </div>`;
 }
 
 function renderExpandedStack(container) {
@@ -180,43 +375,49 @@ function renderExpandedStack(container) {
 
   container.innerHTML = `
     <div class="stack-bento-workspace" onclick="event.stopPropagation()">
-      <div class="inside-bento-card px-4 sm:px-5 py-3.5 shrink-0 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <div class="inside-bento-card px-4 sm:px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
           <span class="bento-eyebrow">STACK I USE</span>
-          <span class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">Core languages, ML frameworks, LLM orchestration &amp; infrastructure</span>
+          <span class="text-xs sm:text-sm font-medium" style="color: var(--text-secondary);">Core languages, AI agents, streaming &amp; MLOps infrastructure</span>
         </div>
         <span class="px-3 py-1 rounded-full inside-meta shrink-0" style="background: var(--bg-subtile); color: var(--text-secondary); border: 1px solid var(--border-card-hover);">
-          ${skills.length} sections • ${totalTools} tools
+          ${skills.length} sections &bull; ${totalTools} tools
         </span>
       </div>
 
       <div class="stack-bento-grid">
         ${skills.map((group) => {
-          const spans = getStackBentoSpans(group.items);
+          const accent = group.accent || "#34d399";
+          const fullClass = group.fullWidth ? "is-full" : "";
           return `
-            <section class="inside-bento-card stack-category-card">
-              <div class="flex items-center justify-between gap-2 pb-3 shrink-0" style="border-bottom: 1px solid var(--border-card);">
+            <section class="inside-bento-card stack-category-card ${fullClass}" style="--stack-accent: ${accent};">
+              <div class="flex items-center justify-between gap-2 pb-2 shrink-0" style="border-bottom: 1px solid var(--border-card);">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${group.accent || '#34d399'}; box-shadow: 0 0 10px ${group.accent || '#34d399'}77;"></span>
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${accent}; box-shadow: 0 0 10px ${accent}77;"></span>
                   <h3 class="stack-category-title truncate">${group.category}</h3>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-lg inside-meta shrink-0" style="background: var(--bg-subtile); color: var(--text-muted); border: 1px solid var(--border-card-hover);">
+                <span class="px-2 py-0.5 rounded-lg inside-meta shrink-0" style="background: var(--bg-subtile); color: var(--text-muted); border: 1px solid var(--border-card-hover);">
                   0${group.items.length}
                 </span>
               </div>
 
               <div class="stack-tech-list">
-                ${group.items.map((item, idx) => `
-                  <div class="stack-tech-card ${spans[idx] || 'span-3'}" title="${item}">
+                ${group.items.map((item) => `
+                  <button type="button" class="stack-tech-card" data-skill="${item}" title="${item}"
+                    onclick="event.stopPropagation(); selectStackSkill('${item.replace(/'/g, "\\'")}', '${accent}')">
                     <span class="stack-tech-icon" aria-hidden="true">
                       ${getTechIconSVG(item)}
                     </span>
                     <span class="stack-tech-name">${item}</span>
-                  </div>
+                  </button>
                 `).join("")}
               </div>
             </section>`;
         }).join("")}
+      </div>
+
+      <div id="stack-usage-dock" class="inside-bento-card stack-usage-dock shrink-0">
+        <span class="inside-meta" style="color: var(--text-muted);">Click any tool above to see where it's shipped and jump straight to the project</span>
       </div>
     </div>`;
 

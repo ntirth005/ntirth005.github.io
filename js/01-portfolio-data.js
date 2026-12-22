@@ -374,34 +374,40 @@ const PORTFOLIO_DATA = {
 
   skills: [
     {
-      category: "Programming",
+      category: "Languages",
       accent: "#38bdf8",
-      items: ["Python", "SQL", "C++", "C"]
+      items: ["Python", "Rust", "TypeScript", "SQL", "Kotlin", "C++"]
     },
     {
-      category: "Data Science",
-      accent: "#a78bfa",
-      items: ["Pandas", "NumPy", "Scikit-learn", "Matplotlib", "Plotly"]
-    },
-    {
-      category: "Machine Learning",
-      accent: "#fb923c",
-      items: ["PyTorch", "TensorFlow", "XGBoost", "Hugging Face Transformers"]
-    },
-    {
-      category: "AI Systems & LLMs",
+      category: "AI & Agents",
       accent: "#34d399",
-      items: ["LangChain", "LangGraph", "Ollama", "Retrieval-Augmented Generation (RAG)"]
+      items: ["PyTorch", "Hugging Face", "Hybrid RAG", "Jina AI", "Gemini", "Keras"]
     },
     {
-      category: "Databases",
+      category: "Data & Streaming",
+      accent: "#a78bfa",
+      items: ["Kafka", "PySpark", "ClickHouse", "Iceberg", "Airflow", "LightGBM"]
+    },
+    {
+      category: "Databases & Vector",
       accent: "#60a5fa",
-      items: ["PostgreSQL", "SQLite", "SQLAlchemy"]
+      items: ["PostgreSQL", "Qdrant", "SQLite", "Prisma"]
     },
     {
-      category: "Tools",
+      category: "Web & Serving",
+      accent: "#fb923c",
+      items: ["FastAPI", "Next.js", "React", "Flask"]
+    },
+    {
+      category: "MLOps & Infra",
       accent: "#f472b6",
-      items: ["Git", "Docker", "Linux", "FastAPI", "Kaggle"]
+      items: ["Docker", "MLflow", "DVC", "GitHub Actions"]
+    },
+    {
+      category: "Coding Agents",
+      accent: "#2dd4bf",
+      fullWidth: true,
+      items: ["Claude Code", "Codex", "Antigravity", "Antigravity CLI", "OpenCode", "Zed"]
     }
   ]
 };
