@@ -1,0 +1,158 @@
+/* =====================================================================
+   4. ZERO BACKGROUND INTERFERENCE & LUXURIOUS 820ms / 800ms FLIP MORPH
+   ===================================================================== */
+.tile-socials {
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+/* Completely hide ALL non-active tiles (including tile-socials!) */
+.is-recessed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: scale(0.96) !important;
+}
+
+/* Slower, luxurious 820ms expand morph */
+.bento-tile.is-expanding {
+  transition:
+    left 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 820ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease !important;
+}
+
+/* Smooth 800ms reverse collapse morph */
+.bento-tile.is-collapsing {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  overflow: hidden;
+  transition:
+    left 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    top 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease !important;
+}
+
+.bento-ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Docked persistent identity (Photo + Intro) */
+.tile-photo.is-docked,
+.tile-intro.is-docked {
+  border-radius: 15px;
+  cursor: pointer;
+  overflow: hidden;
+}
+.tile-photo.is-docked .portrait-badge {
+  opacity: 0;
+  pointer-events: none;
+}
+.tile-intro .intro-full {
+  transition: opacity 240ms ease;
+}
+.tile-intro .intro-compact {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms ease 280ms;
+}
+.tile-intro.is-docked .intro-full {
+  opacity: 0;
+  pointer-events: none;
+}
+.tile-intro.is-docked .intro-compact {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Preview fade-out (260ms) & Expanded content fade/slide-in (360ms–780ms) */
+.tile-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  opacity: 1;
+  transition: opacity 260ms ease;
+}
+.tile-expanded {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  transition: opacity 420ms ease 340ms, transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 340ms;
+}
+.bento-tile.is-expanded .tile-preview {
+  opacity: 0;
+  pointer-events: none;
+}
+.bento-tile.is-expanded .tile-expanded {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.bento-tile.is-collapsing .tile-expanded {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+/* Top-right Expanded Nav & Back Bar */
+.expanded-nav-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 58px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 360ms ease 320ms, transform 360ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
+}
+.expanded-nav-bar.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Circular bordered corner arrow button (↗) */
+.corner-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-subtile);
+  border: 1px solid var(--border-card-hover);
+  color: var(--text-secondary);
+  transition: transform 0.24s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.bento-tile.expandable:hover:not(.is-expanded) .corner-arrow {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+  transform: translateZ(18px) scale(1.06);
+}

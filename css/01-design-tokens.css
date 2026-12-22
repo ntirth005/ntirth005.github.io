@@ -1,0 +1,125 @@
+/* =====================================================================
+   1. DESIGN TOKENS (OBSIDIAN DARK DEFAULT + CRISP ALABASTER LIGHT)
+   ===================================================================== */
+:root {
+  --bg-canvas: #09090b;
+  --bg-bezel: #0d0d10;
+  --bg-stage: #09090b;
+  --bg-card: #111114;
+  --bg-card-hover: #16161a;
+  --bg-subtile: #17171b;
+  --bg-dock: #0c0c0f;
+  --bg-pill: #1b1b20;
+  --border-bezel: rgba(255, 255, 255, 0.09);
+  --border-card: #222227;
+  --border-card-hover: #34343d;
+  --text-primary: #eceef2;
+  --text-secondary: #a6acb8;
+  --text-muted: #7c8392;
+  --spotlight-sheen: rgba(255, 255, 255, 0.055);
+  --spotlight-border: rgba(255, 255, 255, 0.24);
+  --shadow-bezel: 0 28px 80px -20px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --dot-color: rgba(255, 255, 255, 0.045);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+}
+
+html.light {
+  --bg-canvas: #e9e9ee;
+  --bg-bezel: #dfe0e6;
+  --bg-stage: #f2f2f5;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fafafd;
+  --bg-subtile: #f4f4f8;
+  --bg-dock: #ececf2;
+  --bg-pill: #e7e7ee;
+  --border-bezel: rgba(15, 23, 42, 0.11);
+  --border-card: #e1e1e8;
+  --border-card-hover: #c6c6d2;
+  --text-primary: #181a1f;
+  --text-secondary: #4b5260;
+  --text-muted: #727988;
+  --spotlight-sheen: rgba(15, 23, 42, 0.035);
+  --spotlight-border: rgba(15, 23, 42, 0.18);
+  --shadow-bezel: 0 24px 70px -18px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --dot-color: rgba(15, 23, 42, 0.07);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Balanced, Soothing Bento Typography Scale */
+.bento-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.intro-title {
+  font-size: clamp(1.35rem, 1.75vw, 1.72rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+.intro-subtitle {
+  font-size: clamp(0.86rem, 0.96vw, 0.96rem);
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.about-headline {
+  font-size: clamp(1.08rem, 1.32vw, 1.32rem);
+  line-height: 1.36;
+  font-weight: 500;
+}
+.about-footer-label {
+  font-size: clamp(0.78rem, 0.85vw, 0.86rem);
+  color: var(--text-muted);
+}
+.vibe-headline {
+  font-size: clamp(1.04rem, 1.24vw, 1.22rem);
+  line-height: 1.34;
+  font-weight: 500;
+}
+.core-title {
+  font-size: clamp(1.12rem, 1.38vw, 1.36rem);
+  line-height: 1.25;
+  font-weight: 600;
+}
+.core-subtitle {
+  font-size: clamp(0.84rem, 0.92vw, 0.94rem);
+  line-height: 1.46;
+  color: var(--text-secondary);
+}
+.core-dock-item {
+  font-size: 0.78rem;
+}
+.tile-section-title {
+  font-size: clamp(1rem, 1.16vw, 1.16rem);
+  line-height: 1.28;
+  font-weight: 600;
+}
+.btn-label-lg {
+  font-size: 0.8rem;
+}

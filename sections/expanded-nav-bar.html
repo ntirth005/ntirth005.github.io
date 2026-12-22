@@ -1,0 +1,16 @@
+<header id="expanded-nav-bar" class="expanded-nav-bar">
+  <div class="nav-pills-group flex items-center gap-1 p-1 rounded-2xl" style="background: var(--bg-card); border: 1px solid var(--border-card);">
+    <button type="button" data-nav="about" onclick="switchExpandedSection('about')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">About</button>
+    <button type="button" data-nav="core" onclick="switchExpandedSection('core')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">Core</button>
+    <button type="button" data-nav="vibe" onclick="switchExpandedSection('vibe')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">Vibe</button>
+    <button type="button" data-nav="stack" onclick="switchExpandedSection('stack')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">Stack</button>
+    <button type="button" data-nav="resume" onclick="switchExpandedSection('resume')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">Resume</button>
+    <button type="button" data-nav="contact" onclick="switchExpandedSection('contact')" class="nav-pill px-3 py-1.5 rounded-xl text-xs font-medium transition-colors">Contact</button>
+  </div>
+  <button type="button" onclick="collapseActiveTile()"
+    class="h-[38px] px-3.5 rounded-2xl text-xs font-semibold flex items-center gap-1.5 transition-colors hover:opacity-90 shrink-0"
+    style="background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-card-hover);">
+    <span>&larr; Back</span>
+    <kbd class="hidden sm:inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono" style="background: var(--bg-subtile); color: var(--text-muted); border: 1px solid var(--border-card);">ESC</kbd>
+  </button>
+</header>
