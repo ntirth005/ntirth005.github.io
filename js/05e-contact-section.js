@@ -43,7 +43,7 @@ function renderExpandedContact(container) {
                   </button>`;
               }
               return `
-                <a href="${s.url}" target="${s.url.startsWith('mailto:') || s.url.startsWith('#') ? '_self' : '_blank'}" rel="noopener noreferrer"
+                <a href="${s.url}" target="${s.url.startsWith('#') ? '_self' : '_blank'}" rel="noopener noreferrer"
                   onclick="event.stopPropagation()" class="contact-social-row" aria-label="${s.label}">
                   <span class="contact-social-row-left">
                     <span class="contact-social-icon-slot">${getSocialSVG(s.icon)}</span>
@@ -138,7 +138,7 @@ async function handleContactSubmit(e) {
     fb.classList.remove("hidden");
     fb.style.background = "rgba(239, 68, 68, 0.14)";
     fb.style.color = "#f87171";
-    fb.innerHTML = `Couldn't send${reason} — <a href="${mailtoHref}" class="underline font-semibold">open in mail app</a> instead.`;
+    fb.innerHTML = `Couldn't send${reason} — <a href="${mailtoHref}" target="_blank" rel="noopener noreferrer" class="underline font-semibold">open in mail app</a> instead.`;
     showToast("Couldn't reach mail relay");
   } finally {
     clearTimeout(timer);
