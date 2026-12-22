@@ -182,6 +182,15 @@ function buildProjectCardHTML({ item, slotIdx, kind, metaLabel, badgeText, summa
         </div>
         <h3 class="inside-card-title leading-snug">${item.title}</h3>
         <p class="proj-card-sub inside-card-body">${summaryText}</p>
+        ${item.metrics && item.metrics.length ? `
+          <div class="proj-same-row-metrics">
+            ${item.metrics.slice(0, 2).map(m => `
+              <div class="proj-same-row-metric">
+                <span class="text-[10px] font-mono uppercase" style="color: var(--text-muted);">${m.label}</span>
+                <span class="text-xs font-mono font-medium truncate" style="color: var(--text-secondary);">${m.value}</span>
+              </div>
+            `).join("")}
+          </div>` : ""}
       </div>
 
       ${canExpand ? `
