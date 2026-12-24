@@ -12,7 +12,7 @@ const PORTFOLIO_DATA = {
     status: "Open to select engineering collaborations",
     email: "ntirth005@gmail.com",
     web3formsKey: "07900c0e-080c-495d-b609-5d6b11284de8",
-    resumeUrl: "https://drive.google.com/file/d/1PLNr9dQZzLSBRs9r9IE-sUQtSo1aMOLv/view?usp=drive_link",
+    resumeUrl: "https://drive.google.com/file/d/13LK0S7fdBnV5NcWJdVg15TmpNG-sFbqg/view",
     photoUrl: "" // Paste your portrait image URL (e.g., "./me.jpg"). Leave blank for built-in avatar.
   },
 
